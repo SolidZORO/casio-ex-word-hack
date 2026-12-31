@@ -1,0 +1,13 @@
+.DS_Store
+
+_GIT_IGNORE__/
+
+/build/*
+!/build/Makefile
+
+/apps/hello-dp3/build/
+/apps/hello-dp3/hello3.d01
+/apps/hello-dp3/hello3.elf
+/apps/hello-dp3/hello3.elf.map
+/apps/hello-dp3/src/*.o
+/apps/hello-dp3/html/cn/*.htm

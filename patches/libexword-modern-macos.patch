@@ -1,0 +1,81 @@
+diff --git a/src/main.c b/src/main.c
+index 4b9cb9b..147f4d6 100644
+--- a/src/main.c
++++ b/src/main.c
+@@ -306,9 +306,11 @@ void connect(struct state *s)
+ 		if (s->device == NULL) {
+ 			printf("device not found\n");
+ 		} else {
++			int rsp;
+ 			exword_set_debug(s->device, s->debug);
+-			if (exword_connect(s->device) != 0x20) {
+-				printf("connect failed\n");
++			rsp = exword_connect(s->device);
++			if (rsp != 0x20) {
++				printf("connect failed (response 0x%02x)\n", rsp & 0xff);
+ 				exword_close(s->device);
+ 				s->device = NULL;
+ 			} else {
+@@ -492,6 +494,7 @@ void list(struct state *s)
+ }
+ 
+ int dict_list(exword_t *device, char *root);
++int dict_reset(exword_t *device, char *user);
+ int dict_remove(exword_t *device, char *root, char *id);
+ int dict_decrypt(exword_t *device, char *root, char *id);
+ int dict_install(exword_t *device, char *root, char *id);
+diff --git a/src/obex.h b/src/obex.h
+index 3cf6ef6..7c830cb 100644
+--- a/src/obex.h
++++ b/src/obex.h
+@@ -276,6 +276,9 @@ void obex_set_connect_info(obex_t *self, uint8_t ver, uint8_t locale);
+ void obex_register_callback(obex_t *self, obex_callback cb, void * userdata);
+ obex_object_t * obex_object_new(obex_t *self, uint8_t cmd);
+ int obex_object_delete(obex_t *self, obex_object_t *object);
++int obex_object_addheader(obex_t *self, obex_object_t *object,
++			  uint8_t hi, obex_headerdata_t hv, uint32_t hv_size,
++			  unsigned int flags);
+ int obex_object_add_header(obex_t *self, obex_object_t *object,
+ 			   uint8_t hi, obex_headerdata_t hv, uint32_t hv_size,
+ 			   unsigned int flags);
+diff --git a/src/util.c b/src/util.c
+index 60aa21f..457051e 100644
+--- a/src/util.c
++++ b/src/util.c
+@@ -25,14 +25,12 @@
+ #include <sys/stat.h>
+ #include <fcntl.h>
+ #include <limits.h>
++#include <unistd.h>
+ 
+ #if defined(__MINGW32__)
+ # include <shlwapi.h>
+ # include <shlobj.h>
+ # define PATH_SEP "\\"
+-#elif defined(__APPLE__) && defined(__MACH__)
+-# include <Carbon/Carbon.h>
+-# define PATH_SEP "/"
+ #else
+ # define PATH_SEP "/"
+ #endif
+@@ -64,20 +62,6 @@ const char * get_data_dir()
+ 	} else {
+ 		return NULL;
+ 	}
+-#elif defined(__APPLE__) && defined(__MACH__)
+-	int length;
+-	FSRef foundRef;
+-	OSStatus validPath;
+-	OSErr err = FSFindFolder(kUserDomain, kApplicationSupportFolderType, kCreateFolder, &foundRef);
+-	if (err != noErr)
+-		return NULL;
+-	validPath = FSRefMakePath(&foundRef, data_dir, PATH_MAX);
+-        if (validPath != noErr)
+-		return NULL;
+-	length = strlen(data_dir) + strlen("/exword");
+-	if (length >= PATH_MAX)
+-		return NULL;
+-	strcat(data_dir, "/exword");
+ #else
+ 	int length = 0;
+ 	const char * xdg_data_home;

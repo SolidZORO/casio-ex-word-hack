@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="profile" href="https://gmpg.org/xfn/11">
+    <link rel="pingback" href="https://wiesmann.codiferes.net/wordpress/xmlrpc.php">
+
+    <title>Compiling LibExWord on Mac OS X &#8211; Thias の blog</title>
+<meta name='robots' content='max-image-preview:large' />
+<link rel='dns-prefetch' href='//secure.gravatar.com' />
+<link rel='dns-prefetch' href='//fonts.googleapis.com' />
+<link rel='dns-prefetch' href='//v0.wordpress.com' />
+<link rel='dns-prefetch' href='//widgets.wp.com' />
+<link rel='dns-prefetch' href='//s0.wp.com' />
+<link rel='dns-prefetch' href='//0.gravatar.com' />
+<link rel='dns-prefetch' href='//1.gravatar.com' />
+<link rel='dns-prefetch' href='//2.gravatar.com' />
+<link rel="alternate" type="application/rss+xml" title="Thias の blog &raquo; Feed" href="https://wiesmann.codiferes.net/wordpress/feed" />
+<link rel="alternate" type="application/rss+xml" title="Thias の blog &raquo; Comments Feed" href="https://wiesmann.codiferes.net/wordpress/comments/feed" />
+<link rel="alternate" type="application/rss+xml" title="Thias の blog &raquo; Compiling LibExWord on Mac OS X Comments Feed" href="https://wiesmann.codiferes.net/wordpress/archives/27714/feed" />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://wiesmann.codiferes.net/wordpress/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwiesmann.codiferes.net%2Fwordpress%2Farchives%2F27714" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://wiesmann.codiferes.net/wordpress/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwiesmann.codiferes.net%2Fwordpress%2Farchives%2F27714&#038;format=xml" />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<link rel='stylesheet' id='jetpack_related-posts-css' href='https://wiesmann.codiferes.net/wordpress/wp-content/plugins/jetpack/modules/related-posts/related-posts.css?ver=20240116' media='all' />
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#3858e9;--wp-admin-theme-color--rgb:56,88,233;--wp-admin-theme-color-darker-10:#2145e6;--wp-admin-theme-color-darker-10--rgb:33.0384615385,68.7307692308,230.4615384615;--wp-admin-theme-color-darker-20:#183ad6;--wp-admin-theme-color-darker-20--rgb:23.6923076923,58.1538461538,214.3076923077;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}body.admin-color-fresh{--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){body.admin-color-fresh{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}:root .has-inline-color,:root .has-link-color a,:root .has-text-color{-webkit-text-fill-color:currentColor}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;overflow-wrap:normal!important;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}@supports (not (-webkit-backdrop-filter:blur(1px))) and (not (-moz-appearance:none)){mtd[columnalign=right]{text-align:-webkit-right}mtd[columnalign=left]{text-align:-webkit-left}menclose[notation~=top]{border-top:.065em solid;padding-top:.1em}menclose[notation~=bottom]{border-bottom:.065em solid;padding-bottom:.1em}}
+
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--text-shadow--light: 0.05em 0.05em 0.1em rgba(0, 0, 0, 0.3);--wp--preset--text-shadow--strong: 0.1em 0.1em 0.25em rgba(0, 0, 0, 0.5);--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}.has-light-text-shadow{text-shadow: var(--wp--preset--text-shadow--light) !important;}.has-strong-text-shadow{text-shadow: var(--wp--preset--text-shadow--strong) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<link rel='stylesheet' id='table-sorter-custom-css-css' href='https://wiesmann.codiferes.net/wordpress/wp-content/plugins/table-sorter/wp-style.css?ver=5f1f2b9e5df7461a5b737b1de60d8c9f' media='all' />
+<style id="jetpack-stats-inline-css">
+img#wpstats{display:none}
+/*# sourceURL=jetpack-stats-inline-css */
+</style>
+<link rel='stylesheet' id='sixteen-fonts-css' href='//fonts.googleapis.com/css?family=Roboto:500,400,300,700&#038;ver=7.2' media='all' />
+<link rel='stylesheet' id='sixteen-basic-style-css' href='https://wiesmann.codiferes.net/wordpress/wp-content/themes/sixteen/style.css?ver=5f1f2b9e5df7461a5b737b1de60d8c9f' media='all' />
+<link rel='stylesheet' id='sixteen-layout-css' href='https://wiesmann.codiferes.net/wordpress/wp-content/themes/sixteen/assets/css/layouts/content-sidebar.css?ver=5f1f2b9e5df7461a5b737b1de60d8c9f' media='all' />
+<link rel='stylesheet' id='sixteen-main-style-css' href='https://wiesmann.codiferes.net/wordpress/wp-content/themes/sixteen/assets/theme-styles/css/default.css?ver=5f1f2b9e5df7461a5b737b1de60d8c9f' media='all' />
+<style id="sixteen-main-style-inline-css">
+#masthead h1.site-title a { color: #fff; }.main-navigation {	margin-bottom: -5px;}
+/*# sourceURL=sixteen-main-style-inline-css */
+</style>
+<link rel='stylesheet' id='sixteen-nivo-slider-default-theme-css' href='https://wiesmann.codiferes.net/wordpress/wp-content/themes/sixteen/assets/css/nivo/themes/default/default.css?ver=5f1f2b9e5df7461a5b737b1de60d8c9f' media='all' />
+<link rel='stylesheet' id='sixteen-nivo-slider-style-css' href='https://wiesmann.codiferes.net/wordpress/wp-content/themes/sixteen/assets/css/nivo/nivo.css?ver=5f1f2b9e5df7461a5b737b1de60d8c9f' media='all' />
+<link rel='stylesheet' id='jetpack-comments-css' href='https://wiesmann.codiferes.net/wordpress/wp-content/plugins/jetpack/jetpack_vendor/automattic/jetpack-comments/build/comments.css?minify=false&#038;ver=0fe04afafcf001e5b154-1798009144' media='all' />
+<style id="jetpack_likes-inline-css">
+#jp-post-flair{padding-top:.5em}#content div.sharedaddy,#main div.sharedaddy,div.sharedaddy{clear:both}div.sharedaddy h3.sd-title{display:inline-block;font-size:9pt;font-weight:700;line-height:1.2;margin:0 0 1em}div.sharedaddy h3.sd-title:before{border-top:1px solid #dcdcde;content:"";display:block;margin-bottom:1em;min-width:30px;width:100%}div.jetpack-likes-widget-wrapper{min-height:50px;position:relative;width:100%}div.jetpack-likes-widget-wrapper .sd-link-color{font-size:12px}div.jetpack-comment-likes-widget-wrapper{min-height:31px;position:relative;width:100%}div.jetpack-comment-likes-widget-wrapper iframe{margin-bottom:0}#likes-other-gravatars{background-color:#fff;border:1px solid #dcdcde;border-radius:4px;box-shadow:none;display:none;height:auto;max-height:240px;min-width:220px;overflow:auto;padding:9px 12px 10px;position:absolute;z-index:1000}#likes-other-gravatars *{line-height:normal}#likes-other-gravatars .likes-text{color:#101517;font-size:12px;font-weight:500;padding-bottom:8px}#likes-other-gravatars :is(li,ul){list-style-type:none;margin:0;padding:0;text-indent:0}#likes-other-gravatars li:before{content:""}#likes-other-gravatars ul.wpl-avatars{display:block;max-height:190px;overflow:auto}#likes-other-gravatars ul.wpl-avatars li{float:none;height:28px;margin:0 0 4px;width:196px}#likes-other-gravatars ul.wpl-avatars li a{align-items:center;border-bottom:none!important;display:flex;gap:8px;margin:0 2px 0 0;text-decoration:none}#likes-other-gravatars ul.wpl-avatars li a span{color:#2c3338;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#likes-other-gravatars ul.wpl-avatars li.wpl-likes-remaining{align-items:center;color:#646970;display:flex;font-size:12px}#likes-other-gravatars ul.wpl-avatars li a img{background:none;border:none;border-radius:50%;box-sizing:border-box;margin:0!important;padding:1px!important;position:static}div.sd-box{border-top:1px solid #00000021}.jetpack-likes-widget-loaded iframe,.jetpack-likes-widget-loading .likes-widget-placeholder,.jetpack-likes-widget-unloaded .likes-widget-placeholder{display:block}.jetpack-likes-widget-loaded .likes-widget-placeholder,.jetpack-likes-widget-loading iframe,.jetpack-likes-widget-unloaded iframe{display:none}.comment-likes-widget,.entry-content .post-likes-widget,.post-likes-widget{border-width:0;margin:0}.comment-likes-widget-placeholder,.post-likes-widget-placeholder{border-width:0;margin:0;position:relative}.comment-likes-widget-placeholder{display:flex;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif;height:18px;position:absolute}.comment-likes-widget-placeholder:before{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' d='M0 0h24v24H0z'/%3E%3Cpath fill='%232ea2cc' d='m12 2 2.582 6.953L22 9.257l-5.822 4.602L18.18 21 12 16.89 5.82 21l2.002-7.14L2 9.256l7.418-.304'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:16px 16px;color:#2ea2cc;content:"";display:inline-block;height:16px;padding-right:5px;position:relative;top:3px;width:16px}.post-likes-widget-placeholder .button{display:none}:is(.comment-likes-widget-placeholder,.post-likes-widget-placeholder) .loading{color:#999;font-size:12px}.comment-likes-widget-placeholder .loading{align-self:center;color:#4e4e4e;margin-top:4px;padding-left:5px}div.sharedaddy.sd-like-enabled .sd-like h3{display:none}div.sharedaddy.sd-like-enabled .sd-like .post-likes-widget{float:none;position:absolute;top:0;width:100%}.comment-likes-widget{width:100%}.cs-rating,.pd-rating{display:block!important}.sd-gplus .sd-title{display:none}@media print{.jetpack-likes-widget-wrapper{display:none}}
+/*# sourceURL=https://wiesmann.codiferes.net/wordpress/wp-content/plugins/jetpack/_inc/build/likes/style.min.css */
+</style>
+<script id="jetpack_related-posts-js-extra">
+var related_posts_js_options = {"post_heading":"h4"};
+//# sourceURL=jetpack_related-posts-js-extra
+</script>
+<script id="jetpack_related-posts-js" src="https://wiesmann.codiferes.net/wordpress/wp-content/plugins/jetpack/_inc/build/related-posts/related-posts.min.js?ver=20240116"></script>
+<script id="jquery-core-js" src="https://wiesmann.codiferes.net/wordpress/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
+<script id="jquery-migrate-js" src="https://wiesmann.codiferes.net/wordpress/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.6.0"></script>
+<script id="table-sorter-js" src="https://wiesmann.codiferes.net/wordpress/wp-content/plugins/table-sorter/jquery.tablesorter.min.js?ver=5f1f2b9e5df7461a5b737b1de60d8c9f"></script>
+<script id="table-sorter-metadata-js" src="https://wiesmann.codiferes.net/wordpress/wp-content/plugins/table-sorter/jquery.metadata.js?ver=2.2"></script>
+<script id="table-sorter-custom-js-js" src="https://wiesmann.codiferes.net/wordpress/wp-content/plugins/table-sorter/wp-script.js?ver=2.2"></script>
+<script id="sixteen-nivo-slider-js" src="https://wiesmann.codiferes.net/wordpress/wp-content/themes/sixteen/js/nivo.slider.js?ver=5f1f2b9e5df7461a5b737b1de60d8c9f"></script>
+<script id="sixteen-timeago-js" src="https://wiesmann.codiferes.net/wordpress/wp-content/themes/sixteen/js/jquery.timeago.js?ver=5f1f2b9e5df7461a5b737b1de60d8c9f"></script>
+<script id="sixteen-superfish-js" src="https://wiesmann.codiferes.net/wordpress/wp-content/themes/sixteen/js/superfish.js?ver=5f1f2b9e5df7461a5b737b1de60d8c9f"></script>
+<script id="jquery-effects-core-js" src="https://wiesmann.codiferes.net/wordpress/wp-includes/js/jquery/ui/effect.min.js?ver=1.14.2"></script>
+<script id="sixteen-custom-js-js" src="https://wiesmann.codiferes.net/wordpress/wp-content/themes/sixteen/js/custom.js?ver=5f1f2b9e5df7461a5b737b1de60d8c9f"></script>
+<link rel="https://api.w.org/" href="https://wiesmann.codiferes.net/wordpress/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://wiesmann.codiferes.net/wordpress/wp-json/wp/v2/posts/27714" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://wiesmann.codiferes.net/wordpress/xmlrpc.php?rsd" />
+<link rel="canonical" href="https://wiesmann.codiferes.net/wordpress/archives/27714" />
+<style>.recentcomments a{display:inline !important;padding:0 !important;margin:0 !important;}</style>	<style type="text/css">
+			.site-title a,
+		.site-description {
+			color: #fff;
+		}
+			#header-image {
+			background: url(https://wiesmann.codiferes.net/wordpress/wp-content/uploads/cropped-schipkapass_bahn.jpg) no-repeat #111;
+			background-position: center top;
+			background-size: cover;
+		}
+		
+	</style>
+	<noscript><style>.jetpack-comments{visibility:visible!important}</style></noscript>
+<!-- Jetpack Open Graph Tags -->
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Compiling LibExWord on Mac OS X" />
+<meta property="og:url" content="https://wiesmann.codiferes.net/wordpress/archives/27714" />
+<meta property="og:description" content="Looking at the traffic my blog gets, there are regular visitors to the blog post explaining my (unsuccessful) tentatives at understanding the USB connection of my Ex-Word Dataplus 2. The libexword …" />
+<meta property="article:published_time" content="2016-03-06T17:55:10+00:00" />
+<meta property="article:modified_time" content="2016-03-06T17:55:10+00:00" />
+<meta property="article:author" content="https://www.facebook.com/matthias.wiesmann" />
+<meta property="og:site_name" content="Thias の blog" />
+<meta property="og:image" content="https://wiesmann.codiferes.net/wordpress/wp-content/uploads/denshi_jisho.png" />
+<meta property="og:image:width" content="250" />
+<meta property="og:image:height" content="273" />
+<meta property="og:image:alt" content="" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:text:title" content="Compiling LibExWord on Mac OS X" />
+<meta name="twitter:image" content="https://wiesmann.codiferes.net/wordpress/wp-content/uploads/denshi_jisho.png?w=144" />
+<meta name="twitter:card" content="summary" />
+
+<!-- End Jetpack Open Graph Tags -->
+<link rel="icon" href="https://wiesmann.codiferes.net/wordpress/wp-content/uploads/cropped-no-1-32x32.png" sizes="32x32" />
+<link rel="icon" href="https://wiesmann.codiferes.net/wordpress/wp-content/uploads/cropped-no-1-192x192.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://wiesmann.codiferes.net/wordpress/wp-content/uploads/cropped-no-1-180x180.png" />
+<meta name="msapplication-TileImage" content="https://wiesmann.codiferes.net/wordpress/wp-content/uploads/cropped-no-1-270x270.png" />
+<style id="wp-custom-css">
+/*
+Welcome to Custom CSS!
+
+CSS (Cascading Style Sheets) is a kind of code that tells the browser how
+to render a web page. You may delete these comments and get started with
+your customizations.
+
+By default, your stylesheet will be loaded after the theme stylesheets,
+which means that your rules can take precedence and override the theme CSS
+rules. Just write here what you want to change, you don't need to copy all
+your theme's stylesheet content.
+*/
+@font-face {
+	font-family: Symbola;
+	src: url("https://wiesmann.codiferes.net/share/fonts/Symbola.ttf");
+}
+
+div.content-area#primary-home {
+	overflow: visible;
+}
+
+.controlchar {
+	font-size: 200%;
+	font-family: 'Monaco', 'Arial Unicode MS', 'Apple Symbol', 'Symbola', monospace;
+}
+
+/* Make blog post entry text prettier */
+.entry-content > p {
+	text-align: justify;
+	-webkit-hyphens: auto;
+}
+
+/* Disable featured image display in the theme */
+.featured-image-single {
+	display: none;
+}
+
+/* Add neutral background to featured imaged with transparency. */
+.featured-image > a > img {
+	background-color: #E6E1C4;
+}
+
+/* fix border bottom in headers */
+.single article.page table th, .page article.page table th, article div.eastside table th {
+	border-bottom-style: none;
+}
+
+/* fix border bottom in blockquotes */
+.single article.post blockquote, .page article.post blockquote {
+	border-bottom-style: none;
+}
+
+/* fix border bottom in blockquotes */
+.single article.page blockquote, .page article.page blockquote {
+	border-bottom-style: none;
+}
+
+/* no table background in eastside tables */
+article div.eastside table th, article div.eastside table td {
+	background-color: inherit;
+}
+
+.traduction:before {
+	content: "\300C\00A0";
+}
+
+.traduction:after {
+	content: "\00A0\300D" !important;
+}
+
+.frquote:before {
+	content: "\0020\00AB\202F" !important;
+}
+
+.frquote:after {
+	content: "\202F\00BB" !important;
+}
+
+.enquote:before {
+	content: "“" !important;
+}
+
+.enquote:after {
+	content: "”" !important;
+}
+
+dl > dt {
+	font-weight: bold;
+}
+
+li.dialog {
+	padding-left:0.5em;
+}
+
+li.dialog + li.dialog {
+	margin-top: 5px;
+	
+}
+
+ul.dialog {
+	list-style-position: outside;
+	list-style-type: '–';
+	margin-left: 1em;
+}
+
+table.kanji, table.pretty {
+	width: 100%;
+	border: solid 1pt !important;
+	text-align: center;
+	margin-left: 0;
+	margin-right: 0;
+	margin-bottom: 1em;
+	border-collapse: collapse !important;
+	box-shadow: 5px 5px 3px rgba(128,128,128,0.5);
+	border-radius: 3px;
+}
+
+table.pretty td {
+	padding: 2px !important;
+}
+
+table.kanji {
+	font-family: 'Lucida Grande', 'Lucida Sans Unicode', Verdana, sans-serif;
+	font-size: 80%;
+}
+
+table.kana {
+	width: 100%;
+	border: 1px solid black;
+	padding: 5px;
+	margin-bottom: 12px;
+}
+
+table.kanji td:first-child, table.kanji td.bigkanji, table.kana td {
+	font-size: 300%;
+	line-height: 1.2em;
+	text-shadow: rgba(128,128,128,0.5) 5px 5px 3px;
+	font-family: 'Lucida Grande', 'Lucida Sans Unicode', Verdana, sans-serif;
+}
+
+table.kanji td:first-child a:link, table.kanji td:first-child a:visited, table.kanji td.bigkanji a:link, table.kanji td.bigkanji a:visited {
+	text-decoration: none;
+}
+
+table.kanji td:first-child + td {
+	font-size: 150%;
+	text-align: center;
+}
+
+table.kanji td:first-child + td + td {
+	font-size: 150%;
+	text-align: center;
+}
+
+table.kanji td + td + td + td {
+	text-align: left;
+}
+
+table.kanji tr:nth-child(odd), table.pretty tr:nth-child(odd) {
+	background-color: #EEE;
+}
+
+table.kanji tr:nth-child(even), table.pretty tr:nth-child(even) {
+	background-color: #FFF;
+}
+
+table.kanji th {
+	background-color: #DDD;
+	padding-left: 0;
+	padding-right: 0;
+}
+
+table.kanji caption {
+	font-size: 110%;
+	font-weight: bold;
+	margin-bottom: 3pt;
+}
+
+table.kanji ul {
+	list-style-type: circle;
+}
+
+table.kanji li {
+	text-indent: 0;
+}
+
+table.kanji ul li {
+	list-style-type: circle;
+}
+
+table.kanji li:before {
+	content: "";
+}
+
+@media only screen and (min-width: 760px) {
+	.eastside {
+		float: right;
+		margin-left: 1.5em;
+		clear: right;
+	}
+}
+
+@media only screen and (min-width: 760px) {
+	.eastfloat {
+		float: right;
+		margin-left: 1.5em;
+		clear: right;
+	}
+}
+
+.eastside {
+	border: solid 1pt;
+	margin-top: 1em;
+	margin-right: 5px;
+	box-shadow: 5px 5px 3px rgba(128,128,128,0.5);
+}
+
+.eastchar {
+	float: right;
+	font-size: 20em;
+	line-height: 1em;
+	text-shadow: rgba(128,128,128,0.5) 5px 5px 3px;
+	font-family: "Symbola", "Android Emoji", "Apple Color Emoji";
+}
+
+.emoji {
+	font-family: "Helvetica", "Apple Color Emoji", "Android Emoji", "Symbola";
+}
+
+.shadowbox {
+	border: solid 1pt black;
+	box-shadow: 5px 5px 3px rgba(128,128,128,0.5);
+}
+
+.roundbox {
+	border-radius: 10px;
+}
+
+.shadowbox {
+	border: solid 1pt black;
+	box-shadow: 5px 5px 3px rgba(128,128,128,0.5);
+}
+
+.roundbox {
+	border-radius: 10px;
+}
+
+.nobr {
+	white-space: nowrap;
+}
+
+.codewindow {
+	width: 400px;
+	height: 200px;
+	overflow: auto;
+	text-align: left;
+	white-space: nowrap;
+	font-size: .8em;
+}
+
+.terminal {
+	background-color: #000;
+	color: #F80;
+	padding: 10px;
+	font-size: .8em;
+	border-style: solid;
+	border-color: #840;
+	border-width: 1px;
+	border-top-style: double;
+	border-top-width: 10px;
+	margin-bottom: 5px;
+}
+
+.autocenterbox {
+	margin-left: auto;
+	margin-right: auto;
+	padding-bottom: 2em;
+}
+
+.codecode {
+	font-family: monospace;
+}
+
+.codecomment {
+	color: #070;
+}
+
+.codekey {
+	color: #a09;
+}
+
+.codechar {
+	color: #10c;
+}
+
+.codestring {
+	color: #c11;
+}
+
+.license {
+	padding-top: 6px;
+	border-top-width: 1px;
+	border-top-style: groove;
+	font-size: 75%;
+	font-style: italic;
+}
+
+.footnote {
+	padding-top: 6px;
+	font-size: 75%;
+	border-top-width: 1px;
+	border-top-style: groove;
+	padding-top: 1em;
+	padding-bottom: 1em;
+}
+
+.vertical {
+	writing-mode: vertical-rl;
+  text-orientation: sideways-right;
+}
+
+P.lettrine:first-letter {
+	font-size: 400%;
+	line-height: 90%;
+	text-shadow: rgba(128,128,128,0.5) 5px 5px 3px;
+	float: left;
+	margin-right: 3pt;
+	padding-top: 0;
+	padding-bottom: 0;
+}
+
+
+// Clear the image if the screen is narrow
+@media only screen and (max-width: 760px) {
+	P.lettrine {
+		clear: right;
+	}
+}
+
+
+/* Hacks to make the webring banner less ugly. */
+.webring > center {
+	visibility: hidden;
+}
+
+.webring > center > table {
+	display: table;
+	border: solid 1pt;
+	background-color: white;
+	border-radius: 10px;
+	padding: 10px;
+	box-shadow: 5px 5px 3px rgba(128,128,128,0.5);
+	visibility: visible;
+}
+
+.webring img {
+	content: url("https://wiesmann.codiferes.net/wordpress/wp-content/uploads/rddheuresirene.svg");
+	width: 66px;
+}
+
+.webring input[name='query'] {
+	-webkit-appearance: searchfield;
+	-moz-appearance: searchfield;
+	margin-right: 20px;
+}
+
+.blinking{
+    animation:blinkingText 1.2s infinite;
+}
+@keyframes blinkingText{
+    0%{     color: #000;    }
+    49%{    color: #000; }
+    60%{    color: transparent; }
+    99%{    color:transparent;  }
+    100%{   color: #000;    }
+}
+
+</style>
+<link rel='stylesheet' id='jetpack-swiper-library-css' href='https://wiesmann.codiferes.net/wordpress/wp-content/plugins/jetpack/_inc/blocks/swiper.css?ver=16.5.3' media='all' />
+<link rel='stylesheet' id='jetpack-carousel-css' href='https://wiesmann.codiferes.net/wordpress/wp-content/plugins/jetpack/modules/carousel/jetpack-carousel.css?ver=16.5.3' media='all' />
+<link rel='stylesheet' id='eu-cookie-law-style-css' href='https://wiesmann.codiferes.net/wordpress/wp-content/plugins/jetpack/modules/widgets/eu-cookie-law/style.css?ver=16.5.3' media='all' />
+
+</head><body data-rsssl=1 class="wp-singular post-template-default single single-post postid-27714 single-format-standard wp-theme-sixteen group-blog">
+			<div id="header-image"></div>
+	<div id="page" class="hfeed site">
+    
+    <div id="top-section">
+	    <div id="mobile-nav">
+	<a id="#menu" class="menu-link">&#9776;</a>
+	<nav id="menu" class="panel" role="navigation">
+    <div class="menu"><ul>
+<li ><a href="https://wiesmann.codiferes.net/wordpress/">Home</a></li><li class="page_item page-item-24957"><a href="https://wiesmann.codiferes.net/wordpress/please-translate-in-fr-about-thias">À propos de Thias</a></li>
+<li class="page_item page-item-503 page_item_has_children"><a href="https://wiesmann.codiferes.net/wordpress/about-thias">About Thias</a>
+<ul class='children'>
+	<li class="page_item page-item-7329"><a href="https://wiesmann.codiferes.net/wordpress/about-thias/favorites">Favoris</a></li>
+</ul>
+</li>
+<li class="page_item page-item-5231 page_item_has_children"><a href="https://wiesmann.codiferes.net/wordpress/things">Things</a>
+<ul class='children'>
+	<li class="page_item page-item-324"><a href="https://wiesmann.codiferes.net/wordpress/things/kanas">Kana</a></li>
+	<li class="page_item page-item-41984"><a href="https://wiesmann.codiferes.net/wordpress/things/materiel-pour-tigres-volants">Matériel pour Tigres Volants</a></li>
+	<li class="page_item page-item-4830 page_item_has_children"><a href="https://wiesmann.codiferes.net/wordpress/things/francais-scenarii">Matériel Rêve de Dragon</a>
+	<ul class='children'>
+		<li class="page_item page-item-13792"><a href="https://wiesmann.codiferes.net/wordpress/things/francais-scenarii/francais-loasis-des-deux-lunes">L&#8217;Oasis des Deux Lunes</a></li>
+		<li class="page_item page-item-18952"><a href="https://wiesmann.codiferes.net/wordpress/things/francais-scenarii/francais-la-baleine-des-sables">La Baleine des Sables</a></li>
+		<li class="page_item page-item-23162"><a href="https://wiesmann.codiferes.net/wordpress/things/francais-scenarii/la-reine-dobsidienne">La Reine d&#8217;Obsidienne</a></li>
+		<li class="page_item page-item-25309"><a href="https://wiesmann.codiferes.net/wordpress/things/francais-scenarii/la-reine-des-amazelles">La reine des Amazelles</a></li>
+		<li class="page_item page-item-13903"><a href="https://wiesmann.codiferes.net/wordpress/things/francais-scenarii/francais-les-ruines-de-hubris">Les Ruines de Hubris</a></li>
+		<li class="page_item page-item-18931"><a href="https://wiesmann.codiferes.net/wordpress/things/francais-scenarii/francais-la-route-de-symptote">Voyage à Symptote</a></li>
+	</ul>
+</li>
+	<li class="page_item page-item-38768"><a href="https://wiesmann.codiferes.net/wordpress/things/tinkle-bavard">Tinkle Bavard</a></li>
+	<li class="page_item page-item-261 page_item_has_children"><a href="https://wiesmann.codiferes.net/wordpress/things/computer-resources">Computer Resources</a>
+	<ul class='children'>
+		<li class="page_item page-item-24998"><a href="https://wiesmann.codiferes.net/wordpress/things/computer-resources/clavier-suisse-romand">Clavier Suisse Romand</a></li>
+		<li class="page_item page-item-636"><a href="https://wiesmann.codiferes.net/wordpress/things/computer-resources/ex-word-dataplus-2-howto">Ex-Word Dataplus 2: instructions</a></li>
+		<li class="page_item page-item-26161"><a href="https://wiesmann.codiferes.net/wordpress/things/computer-resources/ex-word-dataplus-2-instructions">Ex-Word Dataplus 2: instructions</a></li>
+		<li class="page_item page-item-17479"><a href="https://wiesmann.codiferes.net/wordpress/things/computer-resources/iffilbm-javascript-library">IFF/ILBM Javascript library</a></li>
+		<li class="page_item page-item-267"><a href="https://wiesmann.codiferes.net/wordpress/things/computer-resources/java-quickdraw">Java QuickDraw</a></li>
+		<li class="page_item page-item-262"><a href="https://wiesmann.codiferes.net/wordpress/things/computer-resources/latex-spotlight-importer">Latex Spotlight Importer</a></li>
+		<li class="page_item page-item-305"><a href="https://wiesmann.codiferes.net/wordpress/things/computer-resources/snmp-hostinfo">SNMP hostinfo</a></li>
+		<li class="page_item page-item-258"><a href="https://wiesmann.codiferes.net/wordpress/things/computer-resources/swiss-french-extended-keyboard">Swiss French Keyboard</a></li>
+		<li class="page_item page-item-23936"><a href="https://wiesmann.codiferes.net/wordpress/things/computer-resources/xkbgrowl">xkbgrowl</a></li>
+		<li class="page_item page-item-271"><a href="https://wiesmann.codiferes.net/wordpress/things/computer-resources/address-book-scripts">Address Book Scripts</a></li>
+	</ul>
+</li>
+</ul>
+</li>
+</ul></div>
+    
+</nav><!-- #site-navigation -->
+</div>	    
+        <header id="masthead" class="site-header" role="banner">
+
+    <div class="site-branding">
+                    <h1 class="site-title"><a href="https://wiesmann.codiferes.net/wordpress/" rel="home">Thias の blog</a></h1>
+            <h2 class="site-description">Probablement n&#039;importe quoi…</h2>
+            </div>
+
+    <div id="social-icons">
+	<div class="container">
+        	    	</div>
+</div>
+
+</header><!-- #masthead -->
+        <div id="slickmenu"></div>
+
+<div class="nav-container container">
+    <nav id="site-navigation" class="main-navigation" role="navigation">
+        <div class="menu"><ul>
+<li ><a href="https://wiesmann.codiferes.net/wordpress/">Home</a></li><li class="page_item page-item-24957"><a href="https://wiesmann.codiferes.net/wordpress/please-translate-in-fr-about-thias">À propos de Thias</a></li>
+<li class="page_item page-item-503 page_item_has_children"><a href="https://wiesmann.codiferes.net/wordpress/about-thias">About Thias</a>
+<ul class='children'>
+	<li class="page_item page-item-7329"><a href="https://wiesmann.codiferes.net/wordpress/about-thias/favorites">Favoris</a></li>
+</ul>
+</li>
+<li class="page_item page-item-5231 page_item_has_children"><a href="https://wiesmann.codiferes.net/wordpress/things">Things</a>
+<ul class='children'>
+	<li class="page_item page-item-324"><a href="https://wiesmann.codiferes.net/wordpress/things/kanas">Kana</a></li>
+	<li class="page_item page-item-41984"><a href="https://wiesmann.codiferes.net/wordpress/things/materiel-pour-tigres-volants">Matériel pour Tigres Volants</a></li>
+	<li class="page_item page-item-4830 page_item_has_children"><a href="https://wiesmann.codiferes.net/wordpress/things/francais-scenarii">Matériel Rêve de Dragon</a>
+	<ul class='children'>
+		<li class="page_item page-item-13792"><a href="https://wiesmann.codiferes.net/wordpress/things/francais-scenarii/francais-loasis-des-deux-lunes">L&#8217;Oasis des Deux Lunes</a></li>
+		<li class="page_item page-item-18952"><a href="https://wiesmann.codiferes.net/wordpress/things/francais-scenarii/francais-la-baleine-des-sables">La Baleine des Sables</a></li>
+		<li class="page_item page-item-23162"><a href="https://wiesmann.codiferes.net/wordpress/things/francais-scenarii/la-reine-dobsidienne">La Reine d&#8217;Obsidienne</a></li>
+		<li class="page_item page-item-25309"><a href="https://wiesmann.codiferes.net/wordpress/things/francais-scenarii/la-reine-des-amazelles">La reine des Amazelles</a></li>
+		<li class="page_item page-item-13903"><a href="https://wiesmann.codiferes.net/wordpress/things/francais-scenarii/francais-les-ruines-de-hubris">Les Ruines de Hubris</a></li>
+		<li class="page_item page-item-18931"><a href="https://wiesmann.codiferes.net/wordpress/things/francais-scenarii/francais-la-route-de-symptote">Voyage à Symptote</a></li>
+	</ul>
+</li>
+	<li class="page_item page-item-38768"><a href="https://wiesmann.codiferes.net/wordpress/things/tinkle-bavard">Tinkle Bavard</a></li>
+	<li class="page_item page-item-261 page_item_has_children"><a href="https://wiesmann.codiferes.net/wordpress/things/computer-resources">Computer Resources</a>
+	<ul class='children'>
+		<li class="page_item page-item-24998"><a href="https://wiesmann.codiferes.net/wordpress/things/computer-resources/clavier-suisse-romand">Clavier Suisse Romand</a></li>
+		<li class="page_item page-item-636"><a href="https://wiesmann.codiferes.net/wordpress/things/computer-resources/ex-word-dataplus-2-howto">Ex-Word Dataplus 2: instructions</a></li>
+		<li class="page_item page-item-26161"><a href="https://wiesmann.codiferes.net/wordpress/things/computer-resources/ex-word-dataplus-2-instructions">Ex-Word Dataplus 2: instructions</a></li>
+		<li class="page_item page-item-17479"><a href="https://wiesmann.codiferes.net/wordpress/things/computer-resources/iffilbm-javascript-library">IFF/ILBM Javascript library</a></li>
+		<li class="page_item page-item-267"><a href="https://wiesmann.codiferes.net/wordpress/things/computer-resources/java-quickdraw">Java QuickDraw</a></li>
+		<li class="page_item page-item-262"><a href="https://wiesmann.codiferes.net/wordpress/things/computer-resources/latex-spotlight-importer">Latex Spotlight Importer</a></li>
+		<li class="page_item page-item-305"><a href="https://wiesmann.codiferes.net/wordpress/things/computer-resources/snmp-hostinfo">SNMP hostinfo</a></li>
+		<li class="page_item page-item-258"><a href="https://wiesmann.codiferes.net/wordpress/things/computer-resources/swiss-french-extended-keyboard">Swiss French Keyboard</a></li>
+		<li class="page_item page-item-23936"><a href="https://wiesmann.codiferes.net/wordpress/things/computer-resources/xkbgrowl">xkbgrowl</a></li>
+		<li class="page_item page-item-271"><a href="https://wiesmann.codiferes.net/wordpress/things/computer-resources/address-book-scripts">Address Book Scripts</a></li>
+	</ul>
+</li>
+</ul>
+</li>
+</ul></div>
+    </nav><!-- #site-navigation -->
+</div>		
+					
+		</div><!--#top-section-->
+	
+		<div id="content" class="site-content container">
+
+            
+            
+	<div id="primary" class="content-area">
+		<main id="main" class="site-main" role="main">
+
+		
+			
+<article id="post-27714" class="single-post post-27714 post type-post status-publish format-standard has-post-thumbnail hentry category-computer-science category-en category-general category-macintosh tag-ex-word">
+	<header class="entry-header">
+		<h1 class="entry-title">Compiling LibExWord on Mac OS X</h1>
+
+		<div class="entry-meta">
+			<span class="posted-on">Published <a href="https://wiesmann.codiferes.net/wordpress/archives/27714" rel="bookmark"><time class="entry-date published" datetime="2016-03-06T18:55:10+01:00">2016/03/06</time></a></span><span class="byline"> by <span class="author vcard"><a class="url fn n" href="https://wiesmann.codiferes.net/wordpress/archives/author/thias">Thias</a></span></span>		</div><!-- .entry-meta -->
+	</header><!-- .entry-header -->
+
+	<div class="entry-content">
+		
+					<div class="featured-image-single">
+				<img width="250" height="273" src="https://wiesmann.codiferes.net/wordpress/wp-content/uploads/denshi_jisho.png" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" alt="" decoding="async" fetchpriority="high" data-attachment-id="638" data-permalink="https://wiesmann.codiferes.net/wordpress/archives/637/ex-word-data-plus-2#main" data-orig-file="https://wiesmann.codiferes.net/wordpress/wp-content/uploads/denshi_jisho.png" data-orig-size="250,273" data-comments-opened="1" data-image-title="Ex-Word Data plus 2" data-image-description="" data-image-caption="" data-large-file="https://wiesmann.codiferes.net/wordpress/wp-content/uploads/denshi_jisho.png" />			</div>
+				
+		<p><a href="https://wiesmann.codiferes.net/wordpress/wp-content/uploads/denshi_jisho.png" rel="attachment wp-att-638"><img decoding="async" data-attachment-id="638" data-permalink="https://wiesmann.codiferes.net/wordpress/archives/637/ex-word-data-plus-2#main" data-orig-file="https://wiesmann.codiferes.net/wordpress/wp-content/uploads/denshi_jisho.png" data-orig-size="250,273" data-comments-opened="1" data-image-title="Ex-Word Data plus 2" data-image-description="" data-image-caption="" data-large-file="https://wiesmann.codiferes.net/wordpress/wp-content/uploads/denshi_jisho.png" src="https://wiesmann.codiferes.net/wordpress/wp-content/uploads/denshi_jisho.png" alt="Ex-Word Data plus 2" width="250" height="273" class="alignright size-full wp-image-638" /></a></p>
+<p class="lettrine" lang="en">Looking at the traffic my blog gets, there are regular visitors to the <a href="https://wiesmann.codiferes.net/wordpress/?p=5877">blog post explaining my (unsuccessful) tentatives at understanding the USB connection of my Ex-Word Dataplus 2</a>. The <a href="https://github.com/brijohn/libexword" rel="tag">libexword</a> tool seemed to have solved the issue, but I never managed to get it compile on Mac OS X.</p>
+<p>On a whim, I checked if I could fix that. The core problem is that the configure script is not able to find where various libraries are installed (I use <a href="https://www.macports.org" rel="tag">MacPorts</a>). So I could either try to fix the configure script, or just write a 30 lines Makefile. I did the latter and managed to compile the tool and run it.</p>
+<p>If you want to build that tool, you need to do the following:</p>
+<ol>
+<li>Install the developer tools</li>
+<li>Install MacPorts</li>
+<li>Install the <code>libusb</code> library</li>
+<li>Install the <code>libiconv</code> library</li>
+<li>Install the <code>readline</code> library</li>
+<li>Download the <a href="https://github.com/brijohn/libexword">libexword</a> source code</li>
+<li>Download my <a href="https://gist.github.com/wiesmann/eb481c618e959bdc21b7">Makefile</a> and put it into the <code>src</code> directory</li>
+<li>Edit the <code>src/util.cc</code> file and remove all the macro blocks guarded by <code>defined(__APPLE__) &amp;&amp; defined(__MACH__)</code> as paradoxically, the prevent compilation. They are file-system functions that rely on the long dead Carbon library, the Unix library works fine.</li>
+<li>type <code>make exword</code> in the <code>src</code> directory.</li>
+</ol>
+<p>While the code compiles and runs, it does not actually <em>work</em>, the tools detects the dictionary on the USB port, but connection fails. This is not very surprising as my model is now quite old, and not among the <a href="https://github.com/brijohn/libexword/blob/master/models.txt">list of supported dictionaries</a>.</p>
+<p>Truth to be told, being able to add files to this dictionary would have been useful when I lived in Japan, and before the rise of smartphones. </p>
+<div class='sharedaddy sd-block sd-like jetpack-likes-widget-wrapper jetpack-likes-widget-unloaded' id='like-post-wrapper-41923891-27714-6b35fb9d1c382' data-src='https://widgets.wp.com/likes/?ver=16.5.3#blog_id=41923891&amp;post_id=27714&amp;origin=wiesmann.codiferes.net&amp;obj_id=41923891-27714-6b35fb9d1c382' data-name='like-post-frame-41923891-27714-6b35fb9d1c382' data-title='Like or Reblog'><h3 class="sd-title">Like this:</h3><div class='likes-widget-placeholder post-likes-widget-placeholder' style='height: 55px;'><span class='button'><span>Like</span></span> <span class="loading"><svg class="jetpack-spinner" width="18" height="18" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="46" fill="none" stroke="#ddd" stroke-width="8"/><path d="M 50 4 A 46 46 0 0 1 96 50" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" dur="1.4s" from="0 50 50" to="360 50 50" repeatCount="indefinite"/></path></svg><span class="screen-reader-text">Loading…</span></span></div><span class='sd-text-color'></span><a class='sd-link-color'></a></div>
+<div id='jp-relatedposts' class='jp-relatedposts' >
+	<h3 class="jp-relatedposts-headline"><em>Related</em></h3>
+</div>			</div><!-- .entry-content -->
+
+	<footer class="entry-meta">
+		This entry was posted in <a href="https://wiesmann.codiferes.net/wordpress/archives/category/computer-science" rel="category tag">Computer Science</a>, <a href="https://wiesmann.codiferes.net/wordpress/archives/category/languages/en" rel="category tag">English</a>, <a href="https://wiesmann.codiferes.net/wordpress/archives/category/general" rel="category tag">General</a>, <a href="https://wiesmann.codiferes.net/wordpress/archives/category/computer-science/macintosh" rel="category tag">Macintosh</a> and tagged <a href="https://wiesmann.codiferes.net/wordpress/archives/tag/ex-word" rel="tag">Ex-Word</a>.
+			</footer><!-- .entry-meta -->
+</article><!-- #post-## -->
+
+				<nav role="navigation" id="nav-below" class="post-navigation">
+		<h1 class="screen-reader-text">Post navigation</h1>
+
+	
+		<div class="nav-previous"><a href="https://wiesmann.codiferes.net/wordpress/archives/27697" rel="prev"><span class="meta-nav">&larr;</span> Borg, Omega, and Kubernetes</a></div>		<div class="nav-next"><a href="https://wiesmann.codiferes.net/wordpress/archives/27726" rel="next">Structured Data in Barcodes <span class="meta-nav">&rarr;</span></a></div>
+	
+	</nav><!-- #nav-below -->
+	
+			
+	<div id="comments" class="comments-area">
+
+	
+	
+	
+		<div id="respond" class="comment-respond">
+		<h3 id="reply-title" class="comment-reply-title">Leave a Reply <small><a rel="nofollow" id="cancel-comment-reply-link" href="/wordpress/archives/27714?lang=en#respond" style="display:none;">Cancel reply</a></small></h3><form action="https://wiesmann.codiferes.net/wordpress/wp-comments-post.php" method="post" id="commentform" class="comment-form"><div class="jetpack-comments" data-jetpack-comments="{&quot;postId&quot;:27714,&quot;loginUrl&quot;:&quot;https://wiesmann.codiferes.net/wordpress/wp-login.php?redirect_to=https%3A%2F%2Fwiesmann.codiferes.net%2Fwordpress%2Farchives%2F27714&quot;,&quot;logoutUrl&quot;:&quot;&quot;,&quot;submit&quot;:{&quot;id&quot;:&quot;submit&quot;,&quot;name&quot;:&quot;submit&quot;,&quot;class&quot;:&quot;submit&quot;,&quot;wrapClass&quot;:&quot;&quot;,&quot;label&quot;:&quot;Comment&quot;},&quot;subscriptions&quot;:[{&quot;name&quot;:&quot;subscribe_comments&quot;,&quot;label&quot;:&quot;Notify me of new comments by email.&quot;,&quot;checked&quot;:false},{&quot;name&quot;:&quot;subscribe_blog&quot;,&quot;label&quot;:&quot;Subscribe to keep up with Thias \u306e blog.&quot;,&quot;checked&quot;:false}]}"><div class="jetpack-comments__plain"><p class="comment-form-author"><label for="author">Name</label><input id="author" name="author" type="text" value="" required /></p><p class="comment-form-email"><label for="email">Email</label><input id="email" name="email" type="email" value="" required /></p><p class="comment-form-url"><label for="url">Website</label><input id="url" name="url" type="text" value="" maxlength="200" /></p></div><div class="jetpack-comments__box"><textarea id="comment" name="comment" class="jetpack-comments__textarea" rows="2" required maxlength="65525" aria-label="Comment" placeholder="Write a comment..."></textarea><div class="jetpack-comments__actions"><span class="jetpack-comments__submit"><input name="submit" type="submit" id="submit" class="submit" value="Comment" /></span><span class="jetpack-comments__identity"></span></div></div></div><noscript><style>.jetpack-comments{display:none!important}</style><p>Turn on JavaScript to leave a comment.</p></noscript><input type='hidden' name='comment_post_ID' value='27714' id='comment_post_ID' />
+<input type='hidden' name='comment_parent' id='comment_parent' value='0' />
+<p style="display: none;"><input type="hidden" id="akismet_comment_nonce" name="akismet_comment_nonce" value="61b50b181e" /></p><p style="display: none !important;" class="akismet-fields-container" data-prefix="ak_"><label>&#916;<textarea name="ak_hp_textarea" cols="45" rows="8" maxlength="100"></textarea></label><input type="hidden" id="ak_js_1" name="ak_js" value="114"/><script>
+document.getElementById( "ak_js_1" ).setAttribute( "value", ( new Date() ).getTime() );
+</script>
+</p></form>	</div><!-- #respond -->
+	<p class="akismet_comment_form_privacy_notice">This site uses Akismet to reduce spam. <a href="https://akismet.com/privacy/" rel="nofollow noopener" target="_blank">Learn how your comment data is processed.</a></p>
+</div><!-- #comments -->
+
+		
+		</main><!-- #main -->
+	</div><!-- #primary -->
+
+	<div id="secondary" class="widget-area" role="complementary">
+				<aside id="linkcat-47" class="widget widget_links"><h3 class="widget-title">Blogosphere</h3>
+	<ul class='xoxo blogroll'>
+<li><a href="https://anniceris.blogspot.com" rel="friend met" title="&#8220;Se non è vero, è ben trovato&#8221;">Anniceris</a></li>
+<li><a href="http://www.coindeweb.net/blogsanssujetprecis//" rel="colleague">Blog Éclectique</a></li>
+<li><a href="http://www.loutan.net/blog/" rel="acquaintance" title="Aphrael">Midori</a></li>
+
+	</ul>
+</aside>
+<aside id="linkcat-344" class="widget widget_links"><h3 class="widget-title">Dragon Dream</h3>
+	<ul class='xoxo blogroll'>
+<li><a href="http://despinceauxetdureve.blogspot.fr/" title="Blog de Jidus, illustrateur Rêve de Dragon">Des Pinceaux &amp; du Rêve</a></li>
+<li><a href="http://www.aubergedelachimere.fr/" title="Blog dédié à Rêve de Dragon">L&#039;Auberge de la Chimère</a></li>
+
+	</ul>
+</aside>
+<aside id="linkcat-46" class="widget widget_links"><h3 class="widget-title">Friends</h3>
+	<ul class='xoxo blogroll'>
+<li><a href="http://bangaloreusementvotre.wordpress.com/" rel="friend co-worker colleague" title="Thierry">Bangaloreusement votre</a></li>
+<li><a href="https://erdorin.org" rel="friend met" title="Le blog à Alias">Blog à Part</a></li>
+<li><a href="https://blogen.pasithee.fr" rel="friend met">Blog de Balise</a></li>
+<li><a href="http://www.loutan.net/blog/" rel="acquaintance" title="Aphrael">Midori</a></li>
+<li><a href="http://opticode.ch/blog/" rel="friend met colleague">Opticode</a></li>
+<li><a href="http://www.psychee.org/blog/" rel="friend met" title="Blog de Psychée">Psychée</a></li>
+<li><a href="http://daikihi.blogspot.fr/" rel="friend met co-worker neighbor" title="Un ami du Japon">大記</a></li>
+
+	</ul>
+</aside>
+<aside id="linkcat-48" class="widget widget_links"><h3 class="widget-title">RPG</h3>
+	<ul class='xoxo blogroll'>
+<li><a href="http://www.thomasbe.com/" rel="met">Thomas B.</a></li>
+
+	</ul>
+</aside>
+<aside id="pages-2" class="widget widget_pages"><h3 class="widget-title">Pages</h3>
+			<ul>
+				<li class="page_item page-item-24957"><a href="https://wiesmann.codiferes.net/wordpress/please-translate-in-fr-about-thias">À propos de Thias</a></li>
+<li class="page_item page-item-503 page_item_has_children"><a href="https://wiesmann.codiferes.net/wordpress/about-thias">About Thias</a>
+<ul class='children'>
+	<li class="page_item page-item-7329"><a href="https://wiesmann.codiferes.net/wordpress/about-thias/favorites">Favoris</a></li>
+</ul>
+</li>
+<li class="page_item page-item-5231 page_item_has_children"><a href="https://wiesmann.codiferes.net/wordpress/things">Things</a>
+<ul class='children'>
+	<li class="page_item page-item-261 page_item_has_children"><a href="https://wiesmann.codiferes.net/wordpress/things/computer-resources">Computer Resources</a>
+	<ul class='children'>
+		<li class="page_item page-item-271"><a href="https://wiesmann.codiferes.net/wordpress/things/computer-resources/address-book-scripts">Address Book Scripts</a></li>
+		<li class="page_item page-item-24998"><a href="https://wiesmann.codiferes.net/wordpress/things/computer-resources/clavier-suisse-romand">Clavier Suisse Romand</a></li>
+		<li class="page_item page-item-636"><a href="https://wiesmann.codiferes.net/wordpress/things/computer-resources/ex-word-dataplus-2-howto">Ex-Word Dataplus 2: instructions</a></li>
+		<li class="page_item page-item-26161"><a href="https://wiesmann.codiferes.net/wordpress/things/computer-resources/ex-word-dataplus-2-instructions">Ex-Word Dataplus 2: instructions</a></li>
+		<li class="page_item page-item-17479"><a href="https://wiesmann.codiferes.net/wordpress/things/computer-resources/iffilbm-javascript-library">IFF/ILBM Javascript library</a></li>
+		<li class="page_item page-item-267"><a href="https://wiesmann.codiferes.net/wordpress/things/computer-resources/java-quickdraw">Java QuickDraw</a></li>
+		<li class="page_item page-item-262"><a href="https://wiesmann.codiferes.net/wordpress/things/computer-resources/latex-spotlight-importer">Latex Spotlight Importer</a></li>
+		<li class="page_item page-item-305"><a href="https://wiesmann.codiferes.net/wordpress/things/computer-resources/snmp-hostinfo">SNMP hostinfo</a></li>
+		<li class="page_item page-item-258"><a href="https://wiesmann.codiferes.net/wordpress/things/computer-resources/swiss-french-extended-keyboard">Swiss French Keyboard</a></li>
+		<li class="page_item page-item-23936"><a href="https://wiesmann.codiferes.net/wordpress/things/computer-resources/xkbgrowl">xkbgrowl</a></li>
+	</ul>
+</li>
+	<li class="page_item page-item-324"><a href="https://wiesmann.codiferes.net/wordpress/things/kanas">Kana</a></li>
+	<li class="page_item page-item-41984"><a href="https://wiesmann.codiferes.net/wordpress/things/materiel-pour-tigres-volants">Matériel pour Tigres Volants</a></li>
+	<li class="page_item page-item-4830 page_item_has_children"><a href="https://wiesmann.codiferes.net/wordpress/things/francais-scenarii">Matériel Rêve de Dragon</a>
+	<ul class='children'>
+		<li class="page_item page-item-13792"><a href="https://wiesmann.codiferes.net/wordpress/things/francais-scenarii/francais-loasis-des-deux-lunes">L&#8217;Oasis des Deux Lunes</a></li>
+		<li class="page_item page-item-18952"><a href="https://wiesmann.codiferes.net/wordpress/things/francais-scenarii/francais-la-baleine-des-sables">La Baleine des Sables</a></li>
+		<li class="page_item page-item-23162"><a href="https://wiesmann.codiferes.net/wordpress/things/francais-scenarii/la-reine-dobsidienne">La Reine d&#8217;Obsidienne</a></li>
+		<li class="page_item page-item-25309"><a href="https://wiesmann.codiferes.net/wordpress/things/francais-scenarii/la-reine-des-amazelles">La reine des Amazelles</a></li>
+		<li class="page_item page-item-13903"><a href="https://wiesmann.codiferes.net/wordpress/things/francais-scenarii/francais-les-ruines-de-hubris">Les Ruines de Hubris</a></li>
+		<li class="page_item page-item-18931"><a href="https://wiesmann.codiferes.net/wordpress/things/francais-scenarii/francais-la-route-de-symptote">Voyage à Symptote</a></li>
+	</ul>
+</li>
+	<li class="page_item page-item-38768"><a href="https://wiesmann.codiferes.net/wordpress/things/tinkle-bavard">Tinkle Bavard</a></li>
+</ul>
+</li>
+			</ul>
+
+			</aside><aside id="categories-1" class="widget widget_categories"><h3 class="widget-title">Categories</h3>
+			<ul>
+					<li class="cat-item cat-item-1877"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/3d-printing">3D printing</a>
+</li>
+	<li class="cat-item cat-item-8"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/computer-science">Computer Science</a>
+<ul class='children'>
+	<li class="cat-item cat-item-2105"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/computer-science/computer-graphics">Computer Graphics</a>
+</li>
+	<li class="cat-item cat-item-17"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/computer-science/design">Design</a>
+</li>
+	<li class="cat-item cat-item-708"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/computer-science/e-commerce">E-commerce</a>
+</li>
+	<li class="cat-item cat-item-36"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/computer-science/games">Games</a>
+</li>
+	<li class="cat-item cat-item-2285"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/computer-science/home-automation">Home Automation</a>
+</li>
+	<li class="cat-item cat-item-2083"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/computer-science/i18n">i18n</a>
+</li>
+	<li class="cat-item cat-item-341"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/computer-science/ios-informatique">iOS</a>
+</li>
+	<li class="cat-item cat-item-21"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/computer-science/linux">Linux</a>
+</li>
+	<li class="cat-item cat-item-20"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/computer-science/macintosh">Macintosh</a>
+</li>
+	<li class="cat-item cat-item-256"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/computer-science/network">Network</a>
+</li>
+	<li class="cat-item cat-item-34"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/computer-science/web">Ｗeb</a>
+</li>
+</ul>
+</li>
+	<li class="cat-item cat-item-1"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/general">General</a>
+<ul class='children'>
+	<li class="cat-item cat-item-24"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/general/academia">Academia</a>
+</li>
+	<li class="cat-item cat-item-15"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/general/cuisine">Cooking</a>
+</li>
+	<li class="cat-item cat-item-18"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/general/guru-meditation">Guru Meditation</a>
+</li>
+	<li class="cat-item cat-item-45"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/general/rant">Rant</a>
+</li>
+</ul>
+</li>
+	<li class="cat-item cat-item-1648"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/geography">Geography</a>
+<ul class='children'>
+	<li class="cat-item cat-item-39"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/geography/cycling">Cycling</a>
+</li>
+	<li class="cat-item cat-item-38"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/geography/hikes">Hikes</a>
+</li>
+	<li class="cat-item cat-item-22"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/geography/japan-geographie">Japan</a>
+</li>
+	<li class="cat-item cat-item-43"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/geography/zurich">Zürich</a>
+</li>
+</ul>
+</li>
+	<li class="cat-item cat-item-1840"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/hack">Hack</a>
+</li>
+	<li class="cat-item cat-item-5"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/languages">Languages</a>
+<ul class='children'>
+	<li class="cat-item cat-item-4"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/languages/en">English</a>
+</li>
+	<li class="cat-item cat-item-3"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/languages/fr">French</a>
+</li>
+	<li class="cat-item cat-item-40"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/languages/de">German</a>
+</li>
+	<li class="cat-item cat-item-6"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/languages/ja">Japanese</a>
+</li>
+</ul>
+</li>
+	<li class="cat-item cat-item-1864"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/linguistics">linguistics</a>
+</li>
+	<li class="cat-item cat-item-1792"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/model-railroad">Model Railroad</a>
+</li>
+	<li class="cat-item cat-item-12"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/seen-read-heard">Seen, read and heard</a>
+<ul class='children'>
+	<li class="cat-item cat-item-2022"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/seen-read-heard/anime">Anime</a>
+</li>
+	<li class="cat-item cat-item-14"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/seen-read-heard/articles">Articles</a>
+</li>
+	<li class="cat-item cat-item-25"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/seen-read-heard/blogs">Blogs</a>
+</li>
+	<li class="cat-item cat-item-1649"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/seen-read-heard/books">Books</a>
+</li>
+	<li class="cat-item cat-item-11"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/seen-read-heard/phylacteres">Comics</a>
+</li>
+	<li class="cat-item cat-item-37"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/seen-read-heard/concerts">Concerts</a>
+</li>
+	<li class="cat-item cat-item-42"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/seen-read-heard/convention">Convention</a>
+</li>
+	<li class="cat-item cat-item-33"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/seen-read-heard/exposition">Exposition</a>
+</li>
+	<li class="cat-item cat-item-1650"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/seen-read-heard/links">Links</a>
+</li>
+	<li class="cat-item cat-item-2042"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/seen-read-heard/magazine">Magazine</a>
+</li>
+	<li class="cat-item cat-item-41"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/seen-read-heard/film">Movies</a>
+</li>
+	<li class="cat-item cat-item-35"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/seen-read-heard/music">Music</a>
+</li>
+	<li class="cat-item cat-item-541"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/seen-read-heard/seminar">Seminar</a>
+</li>
+	<li class="cat-item cat-item-1707"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/seen-read-heard/show">Show</a>
+</li>
+	<li class="cat-item cat-item-44"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/seen-read-heard/technology">Technology</a>
+</li>
+</ul>
+</li>
+	<li class="cat-item cat-item-28"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/stories">Stories</a>
+<ul class='children'>
+	<li class="cat-item cat-item-2163"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/stories/ernst-hasenfratz">Ernst Hasenfratz</a>
+</li>
+	<li class="cat-item cat-item-2"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/stories/jdr-rpg">Role-playing</a>
+	<ul class='children'>
+	<li class="cat-item cat-item-759"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/stories/jdr-rpg/convoi">Convoi</a>
+</li>
+	<li class="cat-item cat-item-1700"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/stories/jdr-rpg/merp">MERP</a>
+</li>
+	<li class="cat-item cat-item-1647"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/stories/jdr-rpg/dragon-dream">Rêve de Dragon</a>
+</li>
+	<li class="cat-item cat-item-10"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/stories/jdr-rpg/tigres-volants">Tigres Volants</a>
+</li>
+	</ul>
+</li>
+</ul>
+</li>
+	<li class="cat-item cat-item-1859"><a href="https://wiesmann.codiferes.net/wordpress/archives/category/trains">Trains</a>
+</li>
+			</ul>
+
+			</aside><aside id="archives-2" class="widget widget_archive"><h3 class="widget-title">Archives</h3>
+			<ul>
+					<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2026/12'>December 2026</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2026/11'>November 2026</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2026/10'>October 2026</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2026/09'>September 2026</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2026/08'>August 2026</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2026/07'>July 2026</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2026/06'>June 2026</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2026/05'>May 2026</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2026/04'>April 2026</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2026/03'>March 2026</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2026/02'>February 2026</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2026/01'>January 2026</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2025/12'>December 2025</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2025/11'>November 2025</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2025/10'>October 2025</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2025/09'>September 2025</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2025/08'>August 2025</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2025/07'>July 2025</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2025/06'>June 2025</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2025/05'>May 2025</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2025/04'>April 2025</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2025/03'>March 2025</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2025/02'>February 2025</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2025/01'>January 2025</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2024/11'>November 2024</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2024/10'>October 2024</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2024/09'>September 2024</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2024/08'>August 2024</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2024/07'>July 2024</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2024/06'>June 2024</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2024/05'>May 2024</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2024/04'>April 2024</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2024/03'>March 2024</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2024/02'>February 2024</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2024/01'>January 2024</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2023/12'>December 2023</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2023/11'>November 2023</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2023/10'>October 2023</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2023/09'>September 2023</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2023/08'>August 2023</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2023/07'>July 2023</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2023/06'>June 2023</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2023/05'>May 2023</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2023/04'>April 2023</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2023/03'>March 2023</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2023/02'>February 2023</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2023/01'>January 2023</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2022/12'>December 2022</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2022/11'>November 2022</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2022/10'>October 2022</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2022/09'>September 2022</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2022/08'>August 2022</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2022/07'>July 2022</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2022/06'>June 2022</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2022/05'>May 2022</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2022/04'>April 2022</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2022/03'>March 2022</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2022/02'>February 2022</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2022/01'>January 2022</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2021/12'>December 2021</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2021/11'>November 2021</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2021/10'>October 2021</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2021/09'>September 2021</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2021/08'>August 2021</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2021/07'>July 2021</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2021/06'>June 2021</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2021/05'>May 2021</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2021/04'>April 2021</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2021/03'>March 2021</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2021/02'>February 2021</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2021/01'>January 2021</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2020/12'>December 2020</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2020/11'>November 2020</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2020/10'>October 2020</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2020/09'>September 2020</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2020/08'>August 2020</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2020/07'>July 2020</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2020/06'>June 2020</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2020/05'>May 2020</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2020/04'>April 2020</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2020/03'>March 2020</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2020/02'>February 2020</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2020/01'>January 2020</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2019/12'>December 2019</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2019/11'>November 2019</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2019/10'>October 2019</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2019/09'>September 2019</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2019/08'>August 2019</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2019/07'>July 2019</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2019/05'>May 2019</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2019/04'>April 2019</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2019/03'>March 2019</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2019/02'>February 2019</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2019/01'>January 2019</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2018/12'>December 2018</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2018/11'>November 2018</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2018/10'>October 2018</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2018/09'>September 2018</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2018/08'>August 2018</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2018/07'>July 2018</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2018/06'>June 2018</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2018/05'>May 2018</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2018/04'>April 2018</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2018/03'>March 2018</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2018/02'>February 2018</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2018/01'>January 2018</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2017/12'>December 2017</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2017/11'>November 2017</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2017/10'>October 2017</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2017/09'>September 2017</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2017/08'>August 2017</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2017/06'>June 2017</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2017/05'>May 2017</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2017/03'>March 2017</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2017/02'>February 2017</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2017/01'>January 2017</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2016/12'>December 2016</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2016/11'>November 2016</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2016/10'>October 2016</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2016/09'>September 2016</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2016/08'>August 2016</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2016/07'>July 2016</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2016/06'>June 2016</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2016/05'>May 2016</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2016/04'>April 2016</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2016/03'>March 2016</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2016/02'>February 2016</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2016/01'>January 2016</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2015/12'>December 2015</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2015/11'>November 2015</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2015/10'>October 2015</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2015/09'>September 2015</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2015/08'>August 2015</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2015/07'>July 2015</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2015/06'>June 2015</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2015/05'>May 2015</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2015/04'>April 2015</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2015/03'>March 2015</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2015/02'>February 2015</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2015/01'>January 2015</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2014/12'>December 2014</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2014/11'>November 2014</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2014/10'>October 2014</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2014/09'>September 2014</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2014/08'>August 2014</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2014/07'>July 2014</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2014/06'>June 2014</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2014/05'>May 2014</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2014/04'>April 2014</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2014/03'>March 2014</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2014/02'>February 2014</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2014/01'>January 2014</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2013/12'>December 2013</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2013/11'>November 2013</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2013/10'>October 2013</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2013/09'>September 2013</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2013/08'>August 2013</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2013/07'>July 2013</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2013/06'>June 2013</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2013/05'>May 2013</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2013/04'>April 2013</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2013/03'>March 2013</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2013/02'>February 2013</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2013/01'>January 2013</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2012/12'>December 2012</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2012/11'>November 2012</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2012/10'>October 2012</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2012/09'>September 2012</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2012/08'>August 2012</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2012/07'>July 2012</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2012/06'>June 2012</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2012/05'>May 2012</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2012/04'>April 2012</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2012/03'>March 2012</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2012/02'>February 2012</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2012/01'>January 2012</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2011/12'>December 2011</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2011/11'>November 2011</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2011/10'>October 2011</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2011/09'>September 2011</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2011/08'>August 2011</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2011/07'>July 2011</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2011/06'>June 2011</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2011/05'>May 2011</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2011/04'>April 2011</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2011/03'>March 2011</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2011/02'>February 2011</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2011/01'>January 2011</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2010/12'>December 2010</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2010/11'>November 2010</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2010/10'>October 2010</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2010/09'>September 2010</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2010/08'>August 2010</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2010/07'>July 2010</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2010/06'>June 2010</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2010/05'>May 2010</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2010/04'>April 2010</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2010/03'>March 2010</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2010/02'>February 2010</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2010/01'>January 2010</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2009/12'>December 2009</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2009/11'>November 2009</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2009/10'>October 2009</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2009/09'>September 2009</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2009/08'>August 2009</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2009/07'>July 2009</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2009/06'>June 2009</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2009/05'>May 2009</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2009/04'>April 2009</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2009/03'>March 2009</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2009/02'>February 2009</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2009/01'>January 2009</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2008/12'>December 2008</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2008/11'>November 2008</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2008/10'>October 2008</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2008/09'>September 2008</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2008/08'>August 2008</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2008/07'>July 2008</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2008/06'>June 2008</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2008/05'>May 2008</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2008/04'>April 2008</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2008/03'>March 2008</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2008/02'>February 2008</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2008/01'>January 2008</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2007/12'>December 2007</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2007/11'>November 2007</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2007/10'>October 2007</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2007/09'>September 2007</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2007/08'>August 2007</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2007/07'>July 2007</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2007/06'>June 2007</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2007/05'>May 2007</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2007/04'>April 2007</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2007/03'>March 2007</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2007/02'>February 2007</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2007/01'>January 2007</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2006/12'>December 2006</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2006/11'>November 2006</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2006/10'>October 2006</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2006/09'>September 2006</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2006/08'>August 2006</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2006/07'>July 2006</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2006/06'>June 2006</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2006/05'>May 2006</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2006/04'>April 2006</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2006/03'>March 2006</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2006/02'>February 2006</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2006/01'>January 2006</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2005/12'>December 2005</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2005/11'>November 2005</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2005/10'>October 2005</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2005/09'>September 2005</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2005/08'>August 2005</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2005/07'>July 2005</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2005/06'>June 2005</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2005/05'>May 2005</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2005/04'>April 2005</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2005/03'>March 2005</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2005/02'>February 2005</a></li>
+	<li><a href='https://wiesmann.codiferes.net/wordpress/archives/date/2005/01'>January 2005</a></li>
+			</ul>
+
+			</aside><aside id="tag_cloud-2" class="widget widget_tag_cloud"><h3 class="widget-title">Tags</h3><div class="tagcloud"><a href="https://wiesmann.codiferes.net/wordpress/archives/tag/3d-printing" class="tag-cloud-link tag-link-596 tag-link-position-1" style="font-size: 9.8461538461538pt;" aria-label="3D printing (19 items)">3D printing</a>
+<a href="https://wiesmann.codiferes.net/wordpress/archives/tag/ai" class="tag-cloud-link tag-link-2066 tag-link-position-2" style="font-size: 8.3076923076923pt;" aria-label="AI (15 items)">AI</a>
+<a href="https://wiesmann.codiferes.net/wordpress/archives/tag/aikido" class="tag-cloud-link tag-link-166 tag-link-position-3" style="font-size: 16.153846153846pt;" aria-label="Aikidō (50 items)">Aikidō</a>
+<a href="https://wiesmann.codiferes.net/wordpress/archives/tag/anime" class="tag-cloud-link tag-link-327 tag-link-position-4" style="font-size: 8.7692307692308pt;" aria-label="Anime (16 items)">Anime</a>
+<a href="https://wiesmann.codiferes.net/wordpress/archives/tag/animonde" class="tag-cloud-link tag-link-2220 tag-link-position-5" style="font-size: 9.5384615384615pt;" aria-label="Animonde (18 items)">Animonde</a>
+<a href="https://wiesmann.codiferes.net/wordpress/archives/tag/barcode" class="tag-cloud-link tag-link-599 tag-link-position-6" style="font-size: 8.7692307692308pt;" aria-label="barcode (16 items)">barcode</a>
+<a href="https://wiesmann.codiferes.net/wordpress/archives/tag/ceva" class="tag-cloud-link tag-link-140 tag-link-position-7" style="font-size: 9.8461538461538pt;" aria-label="CEVA (19 items)">CEVA</a>
+<a href="https://wiesmann.codiferes.net/wordpress/archives/tag/classic-mac" class="tag-cloud-link tag-link-510 tag-link-position-8" style="font-size: 8.7692307692308pt;" aria-label="Classic Mac (16 items)">Classic Mac</a>
+<a href="https://wiesmann.codiferes.net/wordpress/archives/tag/convoi" class="tag-cloud-link tag-link-1683 tag-link-position-9" style="font-size: 10.153846153846pt;" aria-label="Convoi (20 items)">Convoi</a>
+<a href="https://wiesmann.codiferes.net/wordpress/archives/tag/cyberpunk" class="tag-cloud-link tag-link-358 tag-link-position-10" style="font-size: 11.538461538462pt;" aria-label="cyberpunk (25 items)">cyberpunk</a>
+<a href="https://wiesmann.codiferes.net/wordpress/archives/tag/dieselpunk" class="tag-cloud-link tag-link-721 tag-link-position-11" style="font-size: 10.153846153846pt;" aria-label="Dieselpunk (20 items)">Dieselpunk</a>
+<a href="https://wiesmann.codiferes.net/wordpress/archives/tag/emoji" class="tag-cloud-link tag-link-378 tag-link-position-12" style="font-size: 9.5384615384615pt;" aria-label="emoji (18 items)">emoji</a>
+<a href="https://wiesmann.codiferes.net/wordpress/archives/tag/ernst-hasenfratz" class="tag-cloud-link tag-link-2154 tag-link-position-13" style="font-size: 14.615384615385pt;" aria-label="Ernst Hasenfratz (40 items)">Ernst Hasenfratz</a>
+<a href="https://wiesmann.codiferes.net/wordpress/archives/tag/fantasy" class="tag-cloud-link tag-link-194 tag-link-position-14" style="font-size: 11.076923076923pt;" aria-label="Fantasy (23 items)">Fantasy</a>
+<a href="https://wiesmann.codiferes.net/wordpress/archives/tag/jeuderologie" class="tag-cloud-link tag-link-279 tag-link-position-15" style="font-size: 12.153846153846pt;" aria-label="Game design (27 items)">Game design</a>
+<a href="https://wiesmann.codiferes.net/wordpress/archives/tag/geneva" class="tag-cloud-link tag-link-139 tag-link-position-16" style="font-size: 11.384615384615pt;" aria-label="Geneva (24 items)">Geneva</a>
+<a href="https://wiesmann.codiferes.net/wordpress/archives/tag/geneve" class="tag-cloud-link tag-link-330 tag-link-position-17" style="font-size: 12.153846153846pt;" aria-label="Genève (27 items)">Genève</a>
+<a href="https://wiesmann.codiferes.net/wordpress/archives/tag/gtin" class="tag-cloud-link tag-link-562 tag-link-position-18" style="font-size: 9.8461538461538pt;" aria-label="gtin (19 items)">gtin</a>
+<a href="https://wiesmann.codiferes.net/wordpress/archives/tag/html" class="tag-cloud-link tag-link-174 tag-link-position-19" style="font-size: 8pt;" aria-label="HTML (14 items)">HTML</a>
+<a href="https://wiesmann.codiferes.net/wordpress/archives/tag/ios" class="tag-cloud-link tag-link-302 tag-link-position-20" style="font-size: 10.153846153846pt;" aria-label="iOs (20 items)">iOs</a>
+<a href="https://wiesmann.codiferes.net/wordpress/archives/tag/japan" class="tag-cloud-link tag-link-80 tag-link-position-21" style="font-size: 8.3076923076923pt;" aria-label="Japan (15 items)">Japan</a>
+<a href="https://wiesmann.codiferes.net/wordpress/archives/tag/japanese-literature" class="tag-cloud-link tag-link-289 tag-link-position-22" style="font-size: 8pt;" aria-label="Japanese literature (14 items)">Japanese literature</a>
+<a href="https://wiesmann.codiferes.net/wordpress/archives/tag/jdr" class="tag-cloud-link tag-link-1919 tag-link-position-23" style="font-size: 15.384615384615pt;" aria-label="JDR (45 items)">JDR</a>
+<a href="https://wiesmann.codiferes.net/wordpress/archives/tag/jeu-de-role" class="tag-cloud-link tag-link-1922 tag-link-position-24" style="font-size: 13.230769230769pt;" aria-label="Jeu de Rôle (32 items)">Jeu de Rôle</a>
+<a href="https://wiesmann.codiferes.net/wordpress/archives/tag/kanji" class="tag-cloud-link tag-link-122 tag-link-position-25" style="font-size: 13.538461538462pt;" aria-label="Kanji (34 items)">Kanji</a>
+<a href="https://wiesmann.codiferes.net/wordpress/archives/tag/mac-os-x" class="tag-cloud-link tag-link-466 tag-link-position-26" style="font-size: 9.8461538461538pt;" aria-label="Mac OS X (19 items)">Mac OS X</a>
+<a href="https://wiesmann.codiferes.net/wordpress/archives/tag/model-train" class="tag-cloud-link tag-link-1888 tag-link-position-27" style="font-size: 9.8461538461538pt;" aria-label="Model Train (19 items)">Model Train</a>
+<a href="https://wiesmann.codiferes.net/wordpress/archives/tag/marklin" class="tag-cloud-link tag-link-1791 tag-link-position-28" style="font-size: 14pt;" aria-label="Märklin (36 items)">Märklin</a>
+<a href="https://wiesmann.codiferes.net/wordpress/archives/tag/public-transport" class="tag-cloud-link tag-link-69 tag-link-position-29" style="font-size: 13.538461538462pt;" aria-label="Public transport (34 items)">Public transport</a>
+<a href="https://wiesmann.codiferes.net/wordpress/archives/tag/python" class="tag-cloud-link tag-link-125 tag-link-position-30" style="font-size: 13.076923076923pt;" aria-label="Python (31 items)">Python</a>
+<a href="https://wiesmann.codiferes.net/wordpress/archives/tag/quickdraw" class="tag-cloud-link tag-link-158 tag-link-position-31" style="font-size: 10.153846153846pt;" aria-label="Quickdraw (20 items)">Quickdraw</a>
+<a href="https://wiesmann.codiferes.net/wordpress/archives/tag/reve-de-dragon" class="tag-cloud-link tag-link-9 tag-link-position-32" style="font-size: 22pt;" aria-label="Rêve de Dragon (121 items)">Rêve de Dragon</a>
+<a href="https://wiesmann.codiferes.net/wordpress/archives/tag/science-fiction" class="tag-cloud-link tag-link-75 tag-link-position-33" style="font-size: 15.538461538462pt;" aria-label="Science-Fiction (46 items)">Science-Fiction</a>
+<a href="https://wiesmann.codiferes.net/wordpress/archives/tag/scenario" class="tag-cloud-link tag-link-95 tag-link-position-34" style="font-size: 9.2307692307692pt;" aria-label="Scénario (17 items)">Scénario</a>
+<a href="https://wiesmann.codiferes.net/wordpress/archives/tag/sncf" class="tag-cloud-link tag-link-1663 tag-link-position-35" style="font-size: 8.7692307692308pt;" aria-label="SNCF (16 items)">SNCF</a>
+<a href="https://wiesmann.codiferes.net/wordpress/archives/tag/steampunk" class="tag-cloud-link tag-link-300 tag-link-position-36" style="font-size: 10.153846153846pt;" aria-label="Steampunk (20 items)">Steampunk</a>
+<a href="https://wiesmann.codiferes.net/wordpress/archives/tag/tigres-volants" class="tag-cloud-link tag-link-1678 tag-link-position-37" style="font-size: 18.923076923077pt;" aria-label="Tigres Volants (77 items)">Tigres Volants</a>
+<a href="https://wiesmann.codiferes.net/wordpress/archives/tag/tinkle-bavard" class="tag-cloud-link tag-link-449 tag-link-position-38" style="font-size: 19.846153846154pt;" aria-label="Tinkle Bavard (88 items)">Tinkle Bavard</a>
+<a href="https://wiesmann.codiferes.net/wordpress/archives/tag/train" class="tag-cloud-link tag-link-63 tag-link-position-39" style="font-size: 19.538461538462pt;" aria-label="Train (85 items)">Train</a>
+<a href="https://wiesmann.codiferes.net/wordpress/archives/tag/unicode" class="tag-cloud-link tag-link-126 tag-link-position-40" style="font-size: 13.076923076923pt;" aria-label="Unicode (31 items)">Unicode</a>
+<a href="https://wiesmann.codiferes.net/wordpress/archives/tag/usa" class="tag-cloud-link tag-link-72 tag-link-position-41" style="font-size: 12.153846153846pt;" aria-label="USA (27 items)">USA</a>
+<a href="https://wiesmann.codiferes.net/wordpress/archives/tag/usb" class="tag-cloud-link tag-link-184 tag-link-position-42" style="font-size: 10.153846153846pt;" aria-label="USB (20 items)">USB</a>
+<a href="https://wiesmann.codiferes.net/wordpress/archives/tag/wordpress" class="tag-cloud-link tag-link-52 tag-link-position-43" style="font-size: 11.538461538462pt;" aria-label="Wordpress (25 items)">Wordpress</a>
+<a href="https://wiesmann.codiferes.net/wordpress/archives/tag/zurich" class="tag-cloud-link tag-link-1682 tag-link-position-44" style="font-size: 17.846153846154pt;" aria-label="Zürich (65 items)">Zürich</a>
+<a href="https://wiesmann.codiferes.net/wordpress/archives/tag/%e2%99%b2" class="tag-cloud-link tag-link-1740 tag-link-position-45" style="font-size: 12.615384615385pt;" aria-label="♲ (29 items)">♲</a></div>
+</aside><aside id="meta-2" class="widget widget_meta"><h3 class="widget-title">Meta</h3>
+		<ul>
+						<li><a href="https://wiesmann.codiferes.net/wordpress/wp-login.php">Log in</a></li>
+			<li><a href="https://wiesmann.codiferes.net/wordpress/feed">Entries feed</a></li>
+			<li><a href="https://wiesmann.codiferes.net/wordpress/comments/feed">Comments feed</a></li>
+
+			<li><a href="https://wordpress.org/">WordPress.org</a></li>
+		</ul>
+
+		</aside>	</div><!-- #secondary -->
+	<div id="footer-sidebar" class="widget-area clear" role="complementary">
+				<div class="footer-column"> 
+		<aside id="recent-posts-4" class="widget widget_recent_entries">
+		<h3 class="widget-title">Recent Posts</h3>
+		<ul>
+											<li>
+					<a href="https://wiesmann.codiferes.net/wordpress/archives/43750">Transport publics – horaire cadencé</a>
+											<span class="post-date">2026/12/30</span>
+									</li>
+											<li>
+					<a href="https://wiesmann.codiferes.net/wordpress/archives/43721">Transport publics – rames automotrices</a>
+											<span class="post-date">2026/12/23</span>
+									</li>
+											<li>
+					<a href="https://wiesmann.codiferes.net/wordpress/archives/43579">Pas vraiment un homme</a>
+											<span class="post-date">2026/12/09</span>
+									</li>
+											<li>
+					<a href="https://wiesmann.codiferes.net/wordpress/archives/43653">Intelligence Artificielle et friction</a>
+											<span class="post-date">2026/12/08</span>
+									</li>
+											<li>
+					<a href="https://wiesmann.codiferes.net/wordpress/archives/43635">Tranches de vie</a>
+											<span class="post-date">2026/11/27</span>
+									</li>
+					</ul>
+
+		</aside> </div> 		<div class="footer-column"> <aside id="eu_cookie_law_widget-2" class="widget widget_eu_cookie_law_widget">
+<div
+	class="hide-on-button"
+	data-hide-timeout="30"
+	data-consent-expiration="180"
+	id="eu-cookie-law"
+>
+	<form method="post" id="jetpack-eu-cookie-law-form">
+		<input type="submit" value="Close and accept" class="accept" />
+	</form>
+
+	Privacy &amp; Cookies: This site uses cookies. By continuing to use this website, you agree to their use.<br />
+<br />
+To find out more, including how to control cookies, see here:
+		<a href="https://automattic.com/cookies/" rel="nofollow">
+		Cookie Policy	</a>
+</div>
+</aside><aside id="recent-comments-4" class="widget widget_recent_comments"><h3 class="widget-title">Recent Comments</h3><ul id="recentcomments"><li class="recentcomments"><span class="comment-author-link"><a href="https://wiesmann.codiferes.net/wordpress/archives/43750" class="url" rel="ugc">Transport publics – horaire cadencé &#8211; Thias の blog</a></span> on <a href="https://wiesmann.codiferes.net/wordpress/archives/43509/comment-page-1#comment-253355">Ligne du Tonkin 2026</a></li><li class="recentcomments"><span class="comment-author-link"><a href="https://wiesmann.codiferes.net/wordpress/archives/43509" class="url" rel="ugc">Ligne du Tonkin 2026 &#8211; Thias の blog</a></span> on <a href="https://wiesmann.codiferes.net/wordpress/archives/43388/comment-page-1#comment-253353">Les Tram-Train en France</a></li><li class="recentcomments"><span class="comment-author-link"><a href="http://wiesmann.codiferes.net/" class="url" rel="ugc">Thias</a></span> on <a href="https://wiesmann.codiferes.net/wordpress/archives/43721/comment-page-1#comment-253351">Transport publics – rames automotrices</a></li><li class="recentcomments"><span class="comment-author-link"><a href="https://alias.erdorin.org" class="url" rel="ugc external nofollow">Alias</a></span> on <a href="https://wiesmann.codiferes.net/wordpress/archives/43721/comment-page-1#comment-253350">Transport publics – rames automotrices</a></li><li class="recentcomments"><span class="comment-author-link"><a href="http://wiesmann.codiferes.net/" class="url" rel="ugc">Thias</a></span> on <a href="https://wiesmann.codiferes.net/wordpress/archives/43721/comment-page-1#comment-253349">Transport publics – rames automotrices</a></li></ul></aside> </div> 		<div class="footer-column"> <aside id="categories-4" class="widget widget_categories"><h3 class="widget-title">Categories</h3><form action="https://wiesmann.codiferes.net/wordpress" method="get"><label class="screen-reader-text" for="cat">Categories</label><select  name='cat' id='cat' class='postform'>
+	<option value='-1'>Select Category</option>
+	<option class="level-0" value="1877">3D printing&nbsp;&nbsp;(18)</option>
+	<option class="level-0" value="8">Computer Science&nbsp;&nbsp;(649)</option>
+	<option class="level-1" value="2105">&nbsp;&nbsp;&nbsp;Computer Graphics&nbsp;&nbsp;(44)</option>
+	<option class="level-1" value="17">&nbsp;&nbsp;&nbsp;Design&nbsp;&nbsp;(57)</option>
+	<option class="level-1" value="708">&nbsp;&nbsp;&nbsp;E-commerce&nbsp;&nbsp;(20)</option>
+	<option class="level-1" value="36">&nbsp;&nbsp;&nbsp;Games&nbsp;&nbsp;(33)</option>
+	<option class="level-1" value="2285">&nbsp;&nbsp;&nbsp;Home Automation&nbsp;&nbsp;(4)</option>
+	<option class="level-1" value="2083">&nbsp;&nbsp;&nbsp;i18n&nbsp;&nbsp;(4)</option>
+	<option class="level-1" value="341">&nbsp;&nbsp;&nbsp;iOS&nbsp;&nbsp;(45)</option>
+	<option class="level-1" value="21">&nbsp;&nbsp;&nbsp;Linux&nbsp;&nbsp;(44)</option>
+	<option class="level-1" value="20">&nbsp;&nbsp;&nbsp;Macintosh&nbsp;&nbsp;(151)</option>
+	<option class="level-1" value="256">&nbsp;&nbsp;&nbsp;Network&nbsp;&nbsp;(32)</option>
+	<option class="level-1" value="34">&nbsp;&nbsp;&nbsp;Ｗeb&nbsp;&nbsp;(112)</option>
+	<option class="level-0" value="1">General&nbsp;&nbsp;(2,132)</option>
+	<option class="level-1" value="24">&nbsp;&nbsp;&nbsp;Academia&nbsp;&nbsp;(33)</option>
+	<option class="level-1" value="15">&nbsp;&nbsp;&nbsp;Cooking&nbsp;&nbsp;(31)</option>
+	<option class="level-1" value="18">&nbsp;&nbsp;&nbsp;Guru Meditation&nbsp;&nbsp;(415)</option>
+	<option class="level-1" value="45">&nbsp;&nbsp;&nbsp;Rant&nbsp;&nbsp;(97)</option>
+	<option class="level-0" value="1648">Geography&nbsp;&nbsp;(394)</option>
+	<option class="level-1" value="39">&nbsp;&nbsp;&nbsp;Cycling&nbsp;&nbsp;(20)</option>
+	<option class="level-1" value="38">&nbsp;&nbsp;&nbsp;Hikes&nbsp;&nbsp;(10)</option>
+	<option class="level-1" value="22">&nbsp;&nbsp;&nbsp;Japan&nbsp;&nbsp;(159)</option>
+	<option class="level-1" value="43">&nbsp;&nbsp;&nbsp;Zürich&nbsp;&nbsp;(119)</option>
+	<option class="level-0" value="1840">Hack&nbsp;&nbsp;(16)</option>
+	<option class="level-0" value="5">Languages&nbsp;&nbsp;(2,119)</option>
+	<option class="level-1" value="4">&nbsp;&nbsp;&nbsp;English&nbsp;&nbsp;(993)</option>
+	<option class="level-1" value="3">&nbsp;&nbsp;&nbsp;French&nbsp;&nbsp;(1,278)</option>
+	<option class="level-1" value="40">&nbsp;&nbsp;&nbsp;German&nbsp;&nbsp;(99)</option>
+	<option class="level-1" value="6">&nbsp;&nbsp;&nbsp;Japanese&nbsp;&nbsp;(228)</option>
+	<option class="level-0" value="1864">linguistics&nbsp;&nbsp;(6)</option>
+	<option class="level-0" value="1792">Model Railroad&nbsp;&nbsp;(62)</option>
+	<option class="level-0" value="12">Seen, read and heard&nbsp;&nbsp;(687)</option>
+	<option class="level-1" value="2022">&nbsp;&nbsp;&nbsp;Anime&nbsp;&nbsp;(8)</option>
+	<option class="level-1" value="14">&nbsp;&nbsp;&nbsp;Articles&nbsp;&nbsp;(37)</option>
+	<option class="level-1" value="25">&nbsp;&nbsp;&nbsp;Blogs&nbsp;&nbsp;(26)</option>
+	<option class="level-1" value="1649">&nbsp;&nbsp;&nbsp;Books&nbsp;&nbsp;(143)</option>
+	<option class="level-1" value="11">&nbsp;&nbsp;&nbsp;Comics&nbsp;&nbsp;(34)</option>
+	<option class="level-1" value="37">&nbsp;&nbsp;&nbsp;Concerts&nbsp;&nbsp;(25)</option>
+	<option class="level-1" value="42">&nbsp;&nbsp;&nbsp;Convention&nbsp;&nbsp;(23)</option>
+	<option class="level-1" value="33">&nbsp;&nbsp;&nbsp;Exposition&nbsp;&nbsp;(60)</option>
+	<option class="level-1" value="1650">&nbsp;&nbsp;&nbsp;Links&nbsp;&nbsp;(129)</option>
+	<option class="level-1" value="2042">&nbsp;&nbsp;&nbsp;Magazine&nbsp;&nbsp;(3)</option>
+	<option class="level-1" value="41">&nbsp;&nbsp;&nbsp;Movies&nbsp;&nbsp;(92)</option>
+	<option class="level-1" value="35">&nbsp;&nbsp;&nbsp;Music&nbsp;&nbsp;(34)</option>
+	<option class="level-1" value="541">&nbsp;&nbsp;&nbsp;Seminar&nbsp;&nbsp;(9)</option>
+	<option class="level-1" value="1707">&nbsp;&nbsp;&nbsp;Show&nbsp;&nbsp;(9)</option>
+	<option class="level-1" value="44">&nbsp;&nbsp;&nbsp;Technology&nbsp;&nbsp;(97)</option>
+	<option class="level-0" value="28">Stories&nbsp;&nbsp;(418)</option>
+	<option class="level-1" value="2163">&nbsp;&nbsp;&nbsp;Ernst Hasenfratz&nbsp;&nbsp;(45)</option>
+	<option class="level-1" value="2">&nbsp;&nbsp;&nbsp;Role-playing&nbsp;&nbsp;(311)</option>
+	<option class="level-2" value="759">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Convoi&nbsp;&nbsp;(38)</option>
+	<option class="level-2" value="1700">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MERP&nbsp;&nbsp;(10)</option>
+	<option class="level-2" value="1647">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Rêve de Dragon&nbsp;&nbsp;(144)</option>
+	<option class="level-2" value="10">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Tigres Volants&nbsp;&nbsp;(84)</option>
+	<option class="level-0" value="1859">Trains&nbsp;&nbsp;(76)</option>
+</select>
+</form><script>
+( ( dropdownId ) => {
+	const dropdown = document.getElementById( dropdownId );
+	function onSelectChange() {
+		setTimeout( () => {
+			if ( 'escape' === dropdown.dataset.lastkey ) {
+				return;
+			}
+			if ( dropdown.value && parseInt( dropdown.value ) > 0 && dropdown instanceof HTMLSelectElement ) {
+				dropdown.parentElement.submit();
+			}
+		}, 250 );
+	}
+	function onKeyUp( event ) {
+		if ( 'Escape' === event.key ) {
+			dropdown.dataset.lastkey = 'escape';
+		} else {
+			delete dropdown.dataset.lastkey;
+		}
+	}
+	function onClick() {
+		delete dropdown.dataset.lastkey;
+	}
+	dropdown.addEventListener( 'keyup', onKeyUp );
+	dropdown.addEventListener( 'click', onClick );
+	dropdown.addEventListener( 'change', onSelectChange );
+})( "cat" );
+
+//# sourceURL=WP_Widget_Categories%3A%3Awidget
+</script>
+</aside><aside id="search-4" class="widget widget_search"><h3 class="widget-title">Search</h3><form role="search" method="get" id="searchform" class="searchform" action="https://wiesmann.codiferes.net/wordpress/">
+				<div>
+					<label class="screen-reader-text" for="s">Search for:</label>
+					<input type="text" value="" name="s" id="s" />
+					<input type="submit" id="searchsubmit" value="Search" />
+				</div>
+			</form></aside><aside id="meta-4" class="widget widget_meta"><h3 class="widget-title">Meta</h3>
+		<ul>
+						<li><a href="https://wiesmann.codiferes.net/wordpress/wp-login.php">Log in</a></li>
+			<li><a href="https://wiesmann.codiferes.net/wordpress/feed">Entries feed</a></li>
+			<li><a href="https://wiesmann.codiferes.net/wordpress/comments/feed">Comments feed</a></li>
+
+			<li><a href="https://wordpress.org/">WordPress.org</a></li>
+		</ul>
+
+		</aside> </div> 	 		
+
+
+	</div><!-- #secondary -->
+
+	</div><!-- #content -->
+
+	<footer id="colophon" class="site-footer" role="contentinfo">
+    
+    <div class="container">
+		<div class="site-info">
+			Sixteen Theme by <a target="blank" href="http://inkhive.com" rel="designer">InkHive</a>		</div><!-- .site-info -->
+		
+        <div id="footertext">
+        	        </div>    
+        
+        </div><!--.container-->
+	</footer><!-- #colophon -->
+</div><!-- #page -->
+			 	
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/wordpress/*"},{"not":{"href_matches":["/wordpress/wp-*.php","/wordpress/wp-admin/*","/wordpress/wp-content/uploads/*","/wordpress/wp-content/*","/wordpress/wp-content/plugins/*","/wordpress/wp-content/themes/sixteen/*","/wordpress/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<link rel="prefetch" href="https://wiesmann.codiferes.net/wordpress/wp-content/plugins/jetpack/_inc/blocks/swiper.js" as="script" />
+		<div id="jp-carousel-loading-overlay" style="display: none;">
+			<div id="jp-carousel-loading-wrapper">
+				<span id="jp-carousel-library-loading"><svg class="jetpack-spinner" width="40" height="40" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="46" fill="none" stroke="#ddd" stroke-width="8"/><path d="M 50 4 A 46 46 0 0 1 96 50" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" dur="1.4s" from="0 50 50" to="360 50 50" repeatCount="indefinite"/></path></svg></span>
+			</div>
+		</div>
+		<div class="jp-carousel-overlay" style="display: none;">
+
+		<div class="jp-carousel-container">
+			<!-- The Carousel Swiper -->
+			<div
+				class="jp-carousel-wrap swiper jp-carousel-swiper-container jp-carousel-transitions"
+				itemscope
+				itemtype="https://schema.org/ImageGallery">
+				<div class="jp-carousel swiper-wrapper"></div>
+				<div class="jp-swiper-button-prev swiper-button-prev">
+					<svg width="25" height="24" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+						<mask id="maskPrev" mask-type="alpha" maskUnits="userSpaceOnUse" x="8" y="6" width="9" height="12">
+							<path d="M16.2072 16.59L11.6496 12L16.2072 7.41L14.8041 6L8.8335 12L14.8041 18L16.2072 16.59Z" fill="white"/>
+						</mask>
+						<g mask="url(#maskPrev)">
+							<rect x="0.579102" width="23.8823" height="24" fill="#FFFFFF"/>
+						</g>
+					</svg>
+				</div>
+				<div class="jp-swiper-button-next swiper-button-next">
+					<svg width="25" height="24" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+						<mask id="maskNext" mask-type="alpha" maskUnits="userSpaceOnUse" x="8" y="6" width="8" height="12">
+							<path d="M8.59814 16.59L13.1557 12L8.59814 7.41L10.0012 6L15.9718 12L10.0012 18L8.59814 16.59Z" fill="white"/>
+						</mask>
+						<g mask="url(#maskNext)">
+							<rect x="0.34375" width="23.8822" height="24" fill="#FFFFFF"/>
+						</g>
+					</svg>
+				</div>
+			</div>
+			<!-- The main close buton -->
+			<div class="jp-carousel-close-hint">
+				<svg width="25" height="24" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+					<mask id="maskClose" mask-type="alpha" maskUnits="userSpaceOnUse" x="5" y="5" width="15" height="14">
+						<path d="M19.3166 6.41L17.9135 5L12.3509 10.59L6.78834 5L5.38525 6.41L10.9478 12L5.38525 17.59L6.78834 19L12.3509 13.41L17.9135 19L19.3166 17.59L13.754 12L19.3166 6.41Z" fill="white"/>
+					</mask>
+					<g mask="url(#maskClose)">
+						<rect x="0.409668" width="23.8823" height="24" fill="#FFFFFF"/>
+					</g>
+				</svg>
+			</div>
+			<!-- Image info, comments and meta -->
+			<div class="jp-carousel-info">
+				<div class="jp-carousel-info-footer">
+					<div class="jp-carousel-pagination-container">
+						<div class="jp-swiper-pagination swiper-pagination"></div>
+						<div class="jp-carousel-pagination"></div>
+					</div>
+					<div class="jp-carousel-photo-title-container">
+						<div class="jp-carousel-photo-caption"></div>
+					</div>
+					<div class="jp-carousel-photo-icons-container">
+						<a href="#" class="jp-carousel-icon-btn jp-carousel-icon-info" aria-label="Toggle photo metadata visibility">
+							<span class="jp-carousel-icon">
+								<svg width="25" height="24" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+									<mask id="maskInfo" mask-type="alpha" maskUnits="userSpaceOnUse" x="2" y="2" width="21" height="20">
+										<path fill-rule="evenodd" clip-rule="evenodd" d="M12.7537 2C7.26076 2 2.80273 6.48 2.80273 12C2.80273 17.52 7.26076 22 12.7537 22C18.2466 22 22.7046 17.52 22.7046 12C22.7046 6.48 18.2466 2 12.7537 2ZM11.7586 7V9H13.7488V7H11.7586ZM11.7586 11V17H13.7488V11H11.7586ZM4.79292 12C4.79292 16.41 8.36531 20 12.7537 20C17.142 20 20.7144 16.41 20.7144 12C20.7144 7.59 17.142 4 12.7537 4C8.36531 4 4.79292 7.59 4.79292 12Z" fill="white"/>
+									</mask>
+									<g mask="url(#maskInfo)">
+										<rect x="0.8125" width="23.8823" height="24" fill="#FFFFFF"/>
+									</g>
+								</svg>
+							</span>
+						</a>
+												<a href="#" class="jp-carousel-icon-btn jp-carousel-icon-comments" aria-label="Toggle photo comments visibility">
+							<span class="jp-carousel-icon">
+								<svg width="25" height="24" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+									<mask id="maskComments" mask-type="alpha" maskUnits="userSpaceOnUse" x="2" y="2" width="21" height="20">
+										<path fill-rule="evenodd" clip-rule="evenodd" d="M4.3271 2H20.2486C21.3432 2 22.2388 2.9 22.2388 4V16C22.2388 17.1 21.3432 18 20.2486 18H6.31729L2.33691 22V4C2.33691 2.9 3.2325 2 4.3271 2ZM6.31729 16H20.2486V4H4.3271V18L6.31729 16Z" fill="white"/>
+									</mask>
+									<g mask="url(#maskComments)">
+										<rect x="0.34668" width="23.8823" height="24" fill="#FFFFFF"/>
+									</g>
+								</svg>
+
+								<span class="jp-carousel-has-comments-indicator" aria-label="This image has comments."></span>
+							</span>
+						</a>
+											</div>
+				</div>
+				<div class="jp-carousel-info-extra">
+					<div class="jp-carousel-info-content-wrapper">
+						<div class="jp-carousel-photo-title-container">
+							<div class="jp-carousel-photo-title"></div>
+						</div>
+						<div class="jp-carousel-comments-wrapper">
+															<div id="jp-carousel-comments-loading">
+									<span>Loading Comments...</span>
+								</div>
+								<div class="jp-carousel-comments"></div>
+								<div id="jp-carousel-comment-form-container">
+									<span id="jp-carousel-comment-form-spinner"><svg class="jetpack-spinner" width="20" height="20" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="46" fill="none" stroke="#ddd" stroke-width="8"/><path d="M 50 4 A 46 46 0 0 1 96 50" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" dur="1.4s" from="0 50 50" to="360 50 50" repeatCount="indefinite"/></path></svg></span>
+									<div id="jp-carousel-comment-post-results"></div>
+																														<form id="jp-carousel-comment-form">
+												<label for="jp-carousel-comment-form-comment-field" class="screen-reader-text">Write a Comment...</label>
+												<textarea
+													name="comment"
+													class="jp-carousel-comment-form-field jp-carousel-comment-form-textarea"
+													id="jp-carousel-comment-form-comment-field"
+													placeholder="Write a Comment..."
+												></textarea>
+												<div id="jp-carousel-comment-form-submit-and-info-wrapper">
+													<div id="jp-carousel-comment-form-commenting-as">
+																													<fieldset>
+																<label for="jp-carousel-comment-form-email-field">Email (Required)</label>
+																<input type="text" name="email" class="jp-carousel-comment-form-field jp-carousel-comment-form-text-field" id="jp-carousel-comment-form-email-field" />
+															</fieldset>
+															<fieldset>
+																<label for="jp-carousel-comment-form-author-field">Name (Required)</label>
+																<input type="text" name="author" class="jp-carousel-comment-form-field jp-carousel-comment-form-text-field" id="jp-carousel-comment-form-author-field" />
+															</fieldset>
+															<fieldset>
+																<label for="jp-carousel-comment-form-url-field">Website</label>
+																<input type="text" name="url" class="jp-carousel-comment-form-field jp-carousel-comment-form-text-field" id="jp-carousel-comment-form-url-field" />
+															</fieldset>
+																											</div>
+													<input
+														type="submit"
+														name="submit"
+														class="jp-carousel-comment-form-button"
+														id="jp-carousel-comment-form-button-submit"
+														value="Post Comment" />
+												</div>
+											</form>
+																											</div>
+													</div>
+						<div class="jp-carousel-image-meta">
+							<div class="jp-carousel-title-and-caption">
+								<div class="jp-carousel-photo-info">
+									<div class="jp-carousel-caption" itemprop="caption description"></div>
+								</div>
+
+								<div class="jp-carousel-photo-description"></div>
+							</div>
+							<a class="jp-carousel-image-download" href="#" aria-label="Download image" target="_blank" style="display: none;">
+								<svg width="25" height="24" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+									<mask id="mask0" mask-type="alpha" maskUnits="userSpaceOnUse" x="3" y="3" width="19" height="18">
+										<path fill-rule="evenodd" clip-rule="evenodd" d="M5.84615 5V19H19.7775V12H21.7677V19C21.7677 20.1 20.8721 21 19.7775 21H5.84615C4.74159 21 3.85596 20.1 3.85596 19V5C3.85596 3.9 4.74159 3 5.84615 3H12.8118V5H5.84615ZM14.802 5V3H21.7677V10H19.7775V6.41L9.99569 16.24L8.59261 14.83L18.3744 5H14.802Z" fill="white"/>
+									</mask>
+									<g mask="url(#mask0)">
+										<rect x="0.870605" width="23.8823" height="24" fill="#FFFFFF"/>
+									</g>
+								</svg>
+								<span class="jp-carousel-download-text"></span>
+							</a>
+							<div class="jp-carousel-image-map" style="display: none;"></div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		</div>
+		<script id="sixteen-externaljs-js" src="https://wiesmann.codiferes.net/wordpress/wp-content/themes/sixteen/js/external.js?ver=20120206"></script>
+<script id="sixteen-skip-link-focus-fix-js" src="https://wiesmann.codiferes.net/wordpress/wp-content/themes/sixteen/js/skip-link-focus-fix.js?ver=20130115"></script>
+<script async data-wp-strategy="async" fetchpriority="low" id="comment-reply-js" src="https://wiesmann.codiferes.net/wordpress/wp-includes/js/comment-reply.min.js?ver=5f1f2b9e5df7461a5b737b1de60d8c9f"></script>
+<script id="jetpack-stats-js-before">
+_stq = window._stq || [];
+_stq.push([ "view", {"v":"ext","blog":"41923891","post":"27714","tz":"1","srv":"wiesmann.codiferes.net","j":"1:16.5.3"} ]);
+_stq.push([ "clickTrackerInit", "41923891", "27714" ]);
+//# sourceURL=jetpack-stats-js-before
+</script>
+<script data-wp-strategy="defer" defer fetchpriority="low" id="jetpack-stats-js" src="https://stats.wp.com/e-202653.js"></script>
+<script id="jetpack-carousel-js-extra">
+var jetpackSwiperLibraryPath = {"url":"https://wiesmann.codiferes.net/wordpress/wp-content/plugins/jetpack/_inc/blocks/swiper.js"};
+var jetpackCarouselStrings = {"widths":[370,700,1000,1200,1400,2000],"is_logged_in":"","lang":"en","ajaxurl":"https://wiesmann.codiferes.net/wordpress/wp-admin/admin-ajax.php","nonce":"5570bb9edd","display_exif":"1","display_comments":"1","single_image_gallery":"1","single_image_gallery_media_file":"","background_color":"black","comment":"Comment","post_comment":"Post Comment","write_comment":"Write a Comment...","image_label":"Open image in full-screen.","download_original":"View full size \u003Cspan class=\"photo-size\"\u003E{0}\u003Cspan class=\"photo-size-times\"\u003E\u00d7\u003C/span\u003E{1}\u003C/span\u003E","no_comment_text":"Please be sure to submit some text with your comment.","no_comment_email":"Please provide an email address to comment.","no_comment_author":"Please provide your name to comment.","comment_post_error":"Sorry, but there was an error posting your comment. Please try again later.","comment_approved":"Your comment was approved.","comment_unapproved":"Your comment is in moderation.","camera":"Camera","aperture":"Aperture","shutter_speed":"Shutter Speed","focal_length":"Focal Length","copyright":"Copyright","comment_registration":"0","require_name_email":"1","login_url":"https://wiesmann.codiferes.net/wordpress/wp-login.php?redirect_to=https%3A%2F%2Fwiesmann.codiferes.net%2Fwordpress%2Farchives%2F27714","blog_id":"1","meta_data":["camera","aperture","shutter_speed","focal_length","copyright"],"loading_comments":"Loading Comments..."};
+//# sourceURL=jetpack-carousel-js-extra
+</script>
+<script id="jetpack-carousel-js" src="https://wiesmann.codiferes.net/wordpress/wp-content/plugins/jetpack/_inc/build/carousel/jetpack-carousel.min.js?ver=16.5.3"></script>
+<script id="jetpack_likes_queuehandler-js" src="https://wiesmann.codiferes.net/wordpress/wp-content/plugins/jetpack/_inc/build/likes/queuehandler.min.js?ver=16.5.3"></script>
+<script id="jetpack-comments-js-before">
+window.JetpackComments = {"version":"0.9.8","styleUrl":"https://wiesmann.codiferes.net/wordpress/wp-content/plugins/jetpack/jetpack_vendor/automattic/jetpack-comments/build/comments.css?minify=false\u0026ver=0fe04afafcf001e5b154-1798009144","requireNameEmail":true,"mustLogIn":false,"site":{"name":"Thias \u306e blog","iconUrl":"https://wiesmann.codiferes.net/wordpress/wp-content/uploads/cropped-no-1-180x180.png"},"manageSubscriptionsUrl":"https://subscribe.wordpress.com/?site=wiesmann.codiferes.net","tracks":null,"strings":{"reply":"Reply","commentLabel":"Comment","replyLabel":"Reply","placeholder":"Write a comment...","replyPlaceholder":"Write a reply...","name":"Name","email":"Email","emailHint":"Address never made public","emailHasAccount":"That email belongs to a WordPress.com account. Log in with WordPress.com to use it, or enter a different email.","website":"Website (optional)","intro":"Enter your name and email to comment.","continueAsGuest":"Continue as a guest","postWithoutSaving":"No, thanks. I just want to post a comment","save":"Save","saveDetails":"Save my name, email, and website in this browser for the next time I comment.","close":"Close","manageSubscriptions":"Manage subscription","mustLogIn":"You must be logged in to post a comment.","logIn":"Log in","logInWithWordPress":"Log in with WordPress.com","logOut":"Log out","change":"Change","editProfile":"Edit profile","addYourName":"Add your name","cancel":"Cancel","signInFailed":"We could not sign you in. Please try again.","tooLong":"This comment is too long to post. Shorten it to send it.","signInRateLimited":"Too many sign-in attempts. Please wait a moment and try again."},"assetsUrl":"https://wiesmann.codiferes.net/wordpress/wp-content/plugins/jetpack/jetpack_vendor/automattic/jetpack-comments/build/","loaderUrl":"https://wiesmann.codiferes.net/wordpress/wp-content/plugins/jetpack/jetpack_vendor/automattic/jetpack-comments/build/editor-loader.js?minify=false\u0026ver=8ab3f7d97dcd160d3796","maxLength":65525,"blocks":true,"editorLocale":{},"editor":{"blockTools":"Block tools","addBlock":"Add block","embedUrl":"https://wiesmann.codiferes.net/wordpress/wp-json/wpcom/v2/comments/embed","images":true,"imageError":"This image could not be loaded. Check its URL and try again."},"isLoggedIn":false,"avatarUrl":"https://secure.gravatar.com/avatar/?s=80\u0026d=mm\u0026f=y\u0026r=r","commenter":{"author":"","email":"","url":""},"user":null,"identity":{"blogId":41923891,"canSignIn":true,"connect":{"url":"https://public-api.wordpress.com/connect/?comment_identity=1\u0026blog_id=41923891\u0026challenge=vwyxtcY4iA-KW4VeFWwkhSlz5gqaUkCk9tE8MJ_3PiQ\u0026origin=https%3A%2F%2Fwiesmann.codiferes.net\u0026expires=1798702933\u0026signature=17e7b36859d02ca83475a9fc083ae10a1bb556e7f319d2c4c6c52731c2b373d0","expires":1798702933,"challenge":"vwyxtcY4iA-KW4VeFWwkhSlz5gqaUkCk9tE8MJ_3PiQ"},"connectUrl":"https://wiesmann.codiferes.net/wordpress/wp-json/wpcom/v2/comments/identity/connect","emailUrl":"","origin":"https://public-api.wordpress.com","codeField":"jetpack_comment_identity_code","passportField":"jetpack_comment_identity_passport","displayCookie":"jetpack_comment_identity_display","cookieHash":"e5c4a8905c808e2d92aa9f8097c8755d","cookiePath":"/wordpress/","cookieDomain":"","defaultAvatar":"https://secure.gravatar.com/avatar/?s=80\u0026d=mm\u0026f=y\u0026r=r","logoutUrl":"/wordpress/wp-admin/admin-ajax.php","logoutAction":"jetpack_comments_identity_logout"}};(function(){function n(){Array.prototype.forEach.call(document.forms,function(f){var i;if(f.querySelector(".jetpack-comments")&&!f.querySelector('[name="jetpack_comments_form_nonce"]')){i=document.createElement("input");i.type="hidden";i.name="jetpack_comments_form_nonce";i.value="5b1894e66b";f.appendChild(i);}});}n();document.addEventListener("DOMContentLoaded",n);})();window.addEventListener("load",function(){Array.prototype.forEach.call(document.querySelectorAll(".jetpack-comments"),function(e){if(!/\bis-(mounted|plain)\b/.test(e.className)){e.className+=" is-plain";}});});
+//# sourceURL=jetpack-comments-js-before
+</script>
+<script data-wp-strategy="defer" defer id="jetpack-comments-js" src="https://wiesmann.codiferes.net/wordpress/wp-content/plugins/jetpack/jetpack_vendor/automattic/jetpack-comments/build/comments.js?minify=false&#038;ver=0fe04afafcf001e5b154-1798009144"></script>
+<script defer id="akismet-frontend-js" src="https://wiesmann.codiferes.net/wordpress/wp-content/plugins/akismet/_inc/akismet-frontend.js?ver=1787207196"></script>
+<script id="eu-cookie-law-script-js" src="https://wiesmann.codiferes.net/wordpress/wp-content/plugins/jetpack/_inc/build/widgets/eu-cookie-law/eu-cookie-law.min.js?ver=20180522"></script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"https://wiesmann.codiferes.net/wordpress/wp-includes/js/wp-emoji-release.min.js?ver=5f1f2b9e5df7461a5b737b1de60d8c9f"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const o=JSON.parse(t.text),s=(window._wpemojiSettings=o,"wpEmojiSettingsSupports"),i=["flag","emoji"];function c(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function p(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function f(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\udec8")}}function l(e,t,n,r){let a;if(!(a=("undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0})))throw new Error("Unable to obtain a 2D context for the emoji support tests.");a.textBaseline="top",a.font="600 32px Arial";const o={};return e.forEach(e=>{o[e]=t(a,e,n,r)}),o}function g(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}o.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{var e=function(){try{var e=sessionStorage.getItem(s);if(null===e)return null;var t=JSON.parse(e);if("object"==typeof t&&"number"==typeof t.timestamp&&(new Date).valueOf()<t.timestamp+604800&&"object"==typeof t.supportTests)return t.supportTests}catch(e){}return null}();if(e)t(e);else{if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&"function"==typeof URL.createObjectURL&&"undefined"!=typeof Blob)try{var n="postMessage("+l.toString()+"("+[JSON.stringify(i),u.toString(),p.toString(),f.toString()].join(",")+"));",r=new Blob([n],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{c(e.data),a.terminate(),t(e.data)})}catch(e){}e=l(i,u,p,f);c(e),t(e)}}).then(e=>{for(const a in e){var t=a,n=e[t];o.supports[t]=n,o.supports.everything=o.supports.everything&&n,"flag"!==t&&(o.supports.everythingExceptFlag=o.supports.everythingExceptFlag&&n)}var r;o.supports.everythingExceptFlag=o.supports.everythingExceptFlag&&!o.supports.flag,o.supports.everything||((r=o.source||{}).concatemoji?g(r.concatemoji):r.wpemoji&&r.twemoji&&(g(r.twemoji),g(r.wpemoji)))});
+//# sourceURL=https://wiesmann.codiferes.net/wordpress/wp-includes/js/wp-emoji-loader.min.js
+</script>
+	<iframe src='https://widgets.wp.com/likes/master.html?ver=20261231#ver=20261231' scrolling='no' id='likes-master' name='likes-master' style='display:none;'></iframe>
+	<div id='likes-other-gravatars' role="dialog" aria-hidden="true" tabindex="-1"><div class="likes-text"><span>%d</span></div><ul class="wpl-avatars sd-like-gravatars"></ul></div>
+	</body>
+</html>
