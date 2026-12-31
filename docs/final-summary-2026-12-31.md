@@ -294,9 +294,10 @@ make
 ## 7. 仓库地图
 
 ```text
-README.md                              总入口
-index.html                             长文版总览（可部署到 Vercel）
+README.md                              长文版总览（与 index.html 同内容）
+index.html                             同一篇长文的网页版
 docs/
+  research-index.md                    原详细研究索引
   final-summary-2026-12-31.md          本文（总档案）
   device-identity.md                   型号、VERSION、启动弹窗、代际判断
   test-menu.md                         进入 TEST MENU、完整菜单、FLASH UTILITIES 风险
